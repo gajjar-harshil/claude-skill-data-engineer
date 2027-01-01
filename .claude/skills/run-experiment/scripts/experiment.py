@@ -13,6 +13,7 @@ Two-sided, for independent cases and one look at the end. It uses the normal
 approximation, so it refuses very small groups. It doesn't suit cases that
 influence or repeat each other.
 """
+
 import argparse
 import math
 import sys
@@ -39,10 +40,12 @@ def size(args):
     else:
         if args.spread <= 0:
             sys.exit("--spread must be above zero.")
-        variance = 2 * args.spread ** 2
-    each = math.ceil(reach * variance / args.change ** 2)
-    print(f"{each:,} cases in each group, {2 * each:,} in total, to find a change of {args.change:+g} "
-          f"with {args.power:.0%} power at a {args.alpha:.0%} significance level.")
+        variance = 2 * args.spread**2
+    each = math.ceil(reach * variance / args.change**2)
+    print(
+        f"{each:,} cases in each group, {2 * each:,} in total, to find a change of {args.change:+g} "
+        f"with {args.power:.0%} power at a {args.alpha:.0%} significance level."
+    )
     if args.per_day:
         days = math.ceil(2 * each / args.per_day)
         print(f"About {days} days at {args.per_day:,.0f} cases a day. Round up to whole weeks: {math.ceil(days / 7)}.")
@@ -60,7 +63,7 @@ def group(text):
             raise ValueError
         return "average", float(mean), float(spread), int(total), None
     except ValueError:
-        raise argparse.ArgumentTypeError(f"use successes/cases or average,deviation,cases: {text}")
+        raise argparse.ArgumentTypeError(f"use successes/cases or average,deviation,cases: {text}") from None
 
 
 def compare(args):
@@ -69,30 +72,38 @@ def compare(args):
         sys.exit("Give both groups in the same form.")
     if kind == "share":
         if min(good_a, n_a - good_a, good_b, n_b - good_b) < 10:
-            sys.exit("Too few cases: each group needs at least 10 successes and 10 failures. Collect more, or use an exact test.")
+            sys.exit(
+                "Too few cases: each group needs at least 10 successes and 10 failures. Collect more, or use an exact test."
+            )
         pooled = (good_a + good_b) / (n_a + n_b)
         test_error = math.sqrt(pooled * (1 - pooled) * (1 / n_a + 1 / n_b))
         error = math.sqrt(a * (1 - a) / n_a + b * (1 - b) / n_b)
     else:
         if min(n_a, n_b) < 30:
             sys.exit("Too few cases: each group needs at least 30. Collect more, or use a t-test.")
-        error = test_error = math.sqrt(spread_a ** 2 / n_a + spread_b ** 2 / n_b)
+        error = test_error = math.sqrt(spread_a**2 / n_a + spread_b**2 / n_b)
         if not error:
             sys.exit("Neither group varies, so there is nothing to test.")
     share = args.split / 100
     drift = two_sided((n_a - (n_a + n_b) * share) / math.sqrt((n_a + n_b) * share * (1 - share)))
     if drift < 0.001:
-        sys.exit(f"Groups are {n_a:,} and {n_b:,}, which doesn't fit a planned {args.split:g}% in A. "
-                 "Something is wrong with the assignment or tracking. Find it before reading the result.")
+        sys.exit(
+            f"Groups are {n_a:,} and {n_b:,}, which doesn't fit a planned {args.split:g}% in A. "
+            "Something is wrong with the assignment or tracking. Find it before reading the result."
+        )
     change, margin = b - a, NORMAL.inv_cdf(1 - args.alpha / 2) * error
     p = two_sided(change / test_error)
     unit = (lambda x: f"{x * 100:+.2f} points") if kind == "share" else (lambda x: f"{x:+.4g}")
     print(f"A {a:.4g}, B {b:.4g}. Change {unit(change)}" + (f" ({change / a:+.1%})" if a else ""))
     print(f"{1 - args.alpha:.0%} range for the change: {unit(change - margin)} to {unit(change + margin)}. p = {p:.3g}")
     if p < args.alpha:
-        print("Reading: a difference this large would be unusual by chance alone. Judge from the range whether it is worth acting on.")
+        print(
+            "Reading: a difference this large would be unusual by chance alone. Judge from the range whether it is worth acting on."
+        )
     else:
-        print("Reading: no clear difference. This doesn't prove the groups are equal; the range shows what is still possible.")
+        print(
+            "Reading: no clear difference. This doesn't prove the groups are equal; the range shows what is still possible."
+        )
 
 
 def main():

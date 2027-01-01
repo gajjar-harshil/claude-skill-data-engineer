@@ -7,6 +7,7 @@ Every file is counted and measured. Content checks run on a random sample.
 Counts of possible personal data are shown, never the values. Nothing is modified.
 PDF text needs the pdftotext and pdfinfo commands; without them it is reported as unchecked.
 """
+
 import argparse
 import hashlib
 import html
@@ -21,12 +22,43 @@ from datetime import datetime, timezone
 from pathlib import Path
 from statistics import median
 
-MAGIC = [(b"%PDF", "pdf"), (b"\x89PNG", "png"), (b"\xff\xd8\xff", "jpg"), (b"GIF8", "gif"), (b"PK\x03\x04", "zip"),
-         (b"\xd0\xcf\x11\xe0", "old office"), (b"ID3", "mp3"), (b"OggS", "ogg"), (b"fLaC", "flac"), (b"\x1f\x8b", "gzip"),
-         (b"II*\x00", "tiff"), (b"MM\x00*", "tiff"), (b"PAR1", "parquet"), (b"BM", "bmp"), (b"\x1aE\xdf\xa3", "mkv")]
-SAME = {"jpeg": "jpg", "tif": "tiff", "docx": "zip", "xlsx": "zip", "pptx": "zip", "odt": "zip", "epub": "zip", "jar": "zip",
-        "doc": "old office", "xls": "old office", "ppt": "old office", "msg": "old office", "gz": "gzip", "tgz": "gzip",
-        "webm": "mkv", "m4a": "mp4", "mov": "mp4", "m4v": "mp4"}
+MAGIC = [
+    (b"%PDF", "pdf"),
+    (b"\x89PNG", "png"),
+    (b"\xff\xd8\xff", "jpg"),
+    (b"GIF8", "gif"),
+    (b"PK\x03\x04", "zip"),
+    (b"\xd0\xcf\x11\xe0", "old office"),
+    (b"ID3", "mp3"),
+    (b"OggS", "ogg"),
+    (b"fLaC", "flac"),
+    (b"\x1f\x8b", "gzip"),
+    (b"II*\x00", "tiff"),
+    (b"MM\x00*", "tiff"),
+    (b"PAR1", "parquet"),
+    (b"BM", "bmp"),
+    (b"\x1aE\xdf\xa3", "mkv"),
+]
+SAME = {
+    "jpeg": "jpg",
+    "tif": "tiff",
+    "docx": "zip",
+    "xlsx": "zip",
+    "pptx": "zip",
+    "odt": "zip",
+    "epub": "zip",
+    "jar": "zip",
+    "doc": "old office",
+    "xls": "old office",
+    "ppt": "old office",
+    "msg": "old office",
+    "gz": "gzip",
+    "tgz": "gzip",
+    "webm": "mkv",
+    "m4a": "mp4",
+    "mov": "mp4",
+    "m4v": "mp4",
+}
 KNOWN = {kind for _, kind in MAGIC} | {"mp4", "wav", "webp", "avi"}
 OFFICE = {"docx": r"word/document\.xml", "pptx": r"ppt/slides/slide\d+\.xml", "xlsx": r"xl/sharedStrings\.xml"}
 LIMIT = 20_000_000
@@ -187,8 +219,10 @@ def main():
                 personal[name] += 1
 
     dates = [datetime.fromtimestamp(stat.st_mtime, timezone.utc).date() for _, stat in files]
-    print(f"Files: {len(files)}   Total: {sum(s.st_size for _, s in files) / 1e6:.1f} MB   "
-          f"Modified: {min(dates)} to {max(dates)}   Exact copies: {copies}")
+    print(
+        f"Files: {len(files)}   Total: {sum(s.st_size for _, s in files) / 1e6:.1f} MB   "
+        f"Modified: {min(dates)} to {max(dates)}   Exact copies: {copies}"
+    )
     if unreadable:
         print(f"Files that couldn't be read: {unreadable}")
     print("\n| Type | Files | Median KB | Largest KB |\n| --- | --- | --- | --- |")
@@ -196,9 +230,13 @@ def main():
         print(f"| {name} | {len(sizes)} | {median(sizes) / 1e3:.1f} | {max(sizes) / 1e3:.1f} |")
     print(f"\nContent checked in {len(sample)} of {len(usable)} non-empty files (seed {args.seed}).")
     if words:
-        print(f"Text found in {len(words)} files. Words: lowest {min(words)}, median {median(words):.0f}, highest {max(words)}. "
-              f"Same text as another file: {near}. PDFs: first 5 pages only.")
-    print("Files with possible personal data: " + (", ".join(f"{k} {n}" for k, n in personal.items()) or "none detected"))
+        print(
+            f"Text found in {len(words)} files. Words: lowest {min(words)}, median {median(words):.0f}, highest {max(words)}. "
+            f"Same text as another file: {near}. PDFs: first 5 pages only."
+        )
+    print(
+        "Files with possible personal data: " + (", ".join(f"{k} {n}" for k, n in personal.items()) or "none detected")
+    )
     print("\n| Problem | Files | Example |\n| --- | --- | --- |")
     for name, count in issues.most_common():
         print(f"| {name} | {count} | {examples[name]} |")

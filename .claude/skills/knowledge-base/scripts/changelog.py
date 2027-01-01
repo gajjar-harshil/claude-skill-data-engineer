@@ -11,6 +11,7 @@
 
 Entries are never edited or removed to hide a change. Correct one by adding another.
 """
+
 import argparse
 import re
 import sys
@@ -18,9 +19,23 @@ from datetime import date
 from pathlib import Path
 
 TYPES = ["added", "changed", "fixed", "deprecated", "removed", "security", "data", "settings", "rolled back"]
-FIELDS = ["Pipeline", "Type", "Objects", "What", "Why", "Effect on numbers", "Breaking", "Users must", "Approved by", "Reference", "Release"]
-INTRO = ("# Changelog\n\nEvery change to data, pipelines, definitions and settings, newest first. Add with changelog.py. "
-         "To correct an entry, add a new one.\n")
+FIELDS = [
+    "Pipeline",
+    "Type",
+    "Objects",
+    "What",
+    "Why",
+    "Effect on numbers",
+    "Breaking",
+    "Users must",
+    "Approved by",
+    "Reference",
+    "Release",
+]
+INTRO = (
+    "# Changelog\n\nEvery change to data, pipelines, definitions and settings, newest first. Add with changelog.py. "
+    "To correct an entry, add a new one.\n"
+)
 
 
 def read(path):
@@ -63,9 +78,19 @@ def problems(entries):
 
 
 def add(args):
-    values = {"Pipeline": args.pipeline, "Type": args.type, "Objects": args.objects, "What": args.what, "Why": args.why, "Effect on numbers": args.numbers,
-              "Breaking": "yes" if args.breaking else "no", "Users must": args.users_must, "Approved by": args.approved_by,
-              "Reference": args.reference, "Release": "unreleased"}
+    values = {
+        "Pipeline": args.pipeline,
+        "Type": args.type,
+        "Objects": args.objects,
+        "What": args.what,
+        "Why": args.why,
+        "Effect on numbers": args.numbers,
+        "Breaking": "yes" if args.breaking else "no",
+        "Users must": args.users_must,
+        "Approved by": args.approved_by,
+        "Reference": args.reference,
+        "Release": "unreleased",
+    }
     values = {name: " ".join(value.split()) for name, value in values.items()}
     title = " ".join(args.title.split())
     intro, entries = read(args.file)
@@ -89,13 +114,20 @@ def show(args):
             continue
         if args.pipeline and args.pipeline.lower() not in re.split(r",\s*", entry.get("Pipeline", "").lower()):
             continue
-        if args.since and entry["date"] < args.since.isoformat() or args.unreleased and entry.get("Release") != "unreleased":
+        if (
+            args.since
+            and entry["date"] < args.since.isoformat()
+            or args.unreleased
+            and entry.get("Release") != "unreleased"
+        ):
             continue
         if args.breaking and entry.get("Breaking") != "yes":
             continue
         mark = " [BREAKING]" if entry.get("Breaking") == "yes" else ""
-        hits.append(f"- {entry['date']} {entry['title']}{mark} ({entry.get('Pipeline')}; {entry.get('Type')}; {entry.get('Objects')}; "
-                    f"release {entry.get('Release')}). Numbers: {entry.get('Effect on numbers')}")
+        hits.append(
+            f"- {entry['date']} {entry['title']}{mark} ({entry.get('Pipeline')}; {entry.get('Type')}; {entry.get('Objects')}; "
+            f"release {entry.get('Release')}). Numbers: {entry.get('Effect on numbers')}"
+        )
     print("\n".join(hits) or "Nothing found.")
 
 
@@ -106,7 +138,9 @@ def release(args):
     if unknown or not waiting:
         sys.exit(f"No unreleased entry{': ' + ', '.join(sorted(unknown)) if unknown else 's'}.")
     for entry in waiting:
-        entry["raw"] = entry["raw"].replace("- **Release:** unreleased", f"- **Release:** {args.version}, {date.today().isoformat()}")
+        entry["raw"] = entry["raw"].replace(
+            "- **Release:** unreleased", f"- **Release:** {args.version}, {date.today().isoformat()}"
+        )
     args.file.write_text(intro + "".join(e["raw"] for e in entries), encoding="utf-8")
     print(f"Marked as released in {args.version}:\n" + "\n".join(f"- {e['title']}" for e in waiting))
 
@@ -116,7 +150,11 @@ def main():
     parser.add_argument("--file", type=Path, default=Path("knowledge/changelog.md"))
     modes = parser.add_subparsers(dest="mode", required=True)
     p = modes.add_parser("add")
-    p.add_argument("--pipeline", required=True, help="exact pipeline name; separate several with commas; 'platform' if it affects all")
+    p.add_argument(
+        "--pipeline",
+        required=True,
+        help="exact pipeline name; separate several with commas; 'platform' if it affects all",
+    )
     p.add_argument("--type", required=True, choices=TYPES)
     p.add_argument("--title", required=True, help="in words a user of the data understands")
     p.add_argument("--objects", required=True, help="tables, columns, jobs or files affected")
@@ -135,7 +173,9 @@ def main():
     p.add_argument("--breaking", action="store_true")
     p = modes.add_parser("release", help="mark entries as live in production")
     p.add_argument("--version", required=True)
-    p.add_argument("--title", action="append", default=[], help="only this entry; repeat for more. Default: all unreleased")
+    p.add_argument(
+        "--title", action="append", default=[], help="only this entry; repeat for more. Default: all unreleased"
+    )
     modes.add_parser("check")
     args = parser.parse_args()
     if args.mode == "add":

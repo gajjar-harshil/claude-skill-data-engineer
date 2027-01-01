@@ -6,14 +6,24 @@
 Exits with an error when something must be fixed. Unused source columns and
 assumed rules are listed for information.
 """
+
 import argparse
 import csv
 import sys
 from collections import Counter
 from pathlib import Path
 
-HEADER = ["target_column", "target_type", "source_table", "source_column", "source_type", "rule_type",
-          "transformation", "empty_handling", "status"]
+HEADER = [
+    "target_column",
+    "target_type",
+    "source_table",
+    "source_column",
+    "source_type",
+    "rule_type",
+    "transformation",
+    "empty_handling",
+    "status",
+]
 RULES = {"direct", "convert", "derive", "lookup", "aggregate", "constant", "generated"}
 
 
@@ -43,7 +53,9 @@ def check(rows, sources, target):
             errors.append(f"{label}: '{rule}' needs a source table and column")
             continue
         if rule == "direct" and row["source_type"].lower() != row["target_type"].lower():
-            errors.append(f"{label}: type changes from '{row['source_type']}' to '{row['target_type']}', so use 'convert'")
+            errors.append(
+                f"{label}: type changes from '{row['source_type']}' to '{row['target_type']}', so use 'convert'"
+            )
         if not row["empty_handling"]:
             errors.append(f"{label}: say what happens to empty values")
         table = row["source_table"].lower()
@@ -91,7 +103,9 @@ def main():
     if not rows:
         sys.exit("The mapping has no rows.")
     errors, unused = check(rows, sources, args.target)
-    print("Rules: " + ", ".join(f"{k or '(blank)'} {n}" for k, n in Counter(r["rule_type"] for r in rows).most_common()))
+    print(
+        "Rules: " + ", ".join(f"{k or '(blank)'} {n}" for k, n in Counter(r["rule_type"] for r in rows).most_common())
+    )
     print("Assumed, to confirm: " + (", ".join(r["target_column"] for r in rows if r["status"] == "assumed") or "none"))
     if sources:
         print("Source columns not used: " + (", ".join(unused) or "none"))

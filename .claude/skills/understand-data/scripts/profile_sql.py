@@ -9,6 +9,7 @@
 
 Column kinds: text, number, date, bool, other.
 """
+
 import argparse
 import re
 
@@ -54,7 +55,7 @@ def columns_sql(a):
         plain = name.strip('"`')
         count = "coalesce(sum(case when {} then 1 else 0 end), 0)".format
         show = kind in ("text", "number", "date") and plain.lower() not in masked
-        value = (lambda f: f"cast({f}({name}) as {text})") if show else (lambda f: f"cast(null as {text})")
+        value = f"cast({{}}({name}) as {text})".format if show else f"cast(null as {text})".format
         parts.append(
             f"select '{plain.replace(chr(39), chr(39) * 2)}' as column_name, count(*) as row_count, "
             f"count(*) - count({name}) as null_count, "
@@ -62,27 +63,34 @@ def columns_sql(a):
             f"{count(f'{name} = 0') if kind == 'number' else empty} as zero_count, "
             f"{count(f'{name} < 0') if kind == 'number' else empty} as negative_count, "
             f"{distinct.format(name) if kind != 'other' else empty} as distinct_count, "
-            f"{value('min')} as min_value, {value('max')} as max_value\nfrom {a.table}{a.filter}")
+            f"{value('min')} as min_value, {value('max')} as max_value\nfrom {a.table}{a.filter}"
+        )
     return "\nunion all\n".join(parts)
 
 
 def key_sql(a):
     keys = ", ".join(a.key)
     nulls = " or ".join(f"{name} is null" for name in a.key)
-    return (f"select sum(n) as row_count, count(*) as distinct_keys, sum(n) - count(*) as extra_rows,\n"
-            f"  coalesce(sum(case when n > 1 then 1 else 0 end), 0) as duplicated_keys, max(n) as most_rows_per_key,\n"
-            f"  coalesce(sum(null_rows), 0) as rows_with_null_key\n"
-            f"from (select {keys}, count(*) as n, sum(case when {nulls} then 1 else 0 end) as null_rows\n"
-            f"  from {a.table}{a.filter} group by {keys}) k")
+    return (
+        f"select sum(n) as row_count, count(*) as distinct_keys, sum(n) - count(*) as extra_rows,\n"
+        f"  coalesce(sum(case when n > 1 then 1 else 0 end), 0) as duplicated_keys, max(n) as most_rows_per_key,\n"
+        f"  coalesce(sum(null_rows), 0) as rows_with_null_key\n"
+        f"from (select {keys}, count(*) as n, sum(case when {nulls} then 1 else 0 end) as null_rows\n"
+        f"  from {a.table}{a.filter} group by {keys}) k"
+    )
 
 
 def values_sql(a):
-    return (f"select {a.column} as code_value, count(*) as row_count\nfrom {a.table}{a.filter}\n"
-            f"group by {a.column}\norder by row_count desc\nlimit {a.limit}")
+    return (
+        f"select {a.column} as code_value, count(*) as row_count\nfrom {a.table}{a.filter}\n"
+        f"group by {a.column}\norder by row_count desc\nlimit {a.limit}"
+    )
 
 
 def periods_sql(a):
-    period = f"date_trunc(date({a.date}), {a.grain})" if a.dialect == "bigquery" else f"date_trunc('{a.grain}', {a.date})"
+    period = (
+        f"date_trunc(date({a.date}), {a.grain})" if a.dialect == "bigquery" else f"date_trunc('{a.grain}', {a.date})"
+    )
     return f"select {period} as period, count(*) as row_count\nfrom {a.table}{a.filter}\ngroup by 1\norder by 1"
 
 
@@ -93,12 +101,14 @@ def relation_sql(a):
     parent = ", ".join(f"{name} as k{i}" for i, name in enumerate(a.parent_key))
     join = " and ".join(f"c.k{i} = p.k{i}" for i in range(len(a.key)))
     null = " or ".join(f"c.k{i} is null" for i in range(len(a.key)))
-    return (f"select count(*) as child_rows,\n"
-            f"  coalesce(sum(case when {null} then 1 else 0 end), 0) as null_key_rows,\n"
-            f"  coalesce(sum(case when p.n is null and not ({null}) then 1 else 0 end), 0) as unmatched_rows,\n"
-            f"  coalesce(sum(case when p.n > 1 then 1 else 0 end), 0) as rows_with_several_parents\n"
-            f"from (select {child} from {a.table}{a.filter}) c\n"
-            f"left join (select {parent}, count(*) as n from {a.parent} group by {', '.join(a.parent_key)}) p on {join}")
+    return (
+        f"select count(*) as child_rows,\n"
+        f"  coalesce(sum(case when {null} then 1 else 0 end), 0) as null_key_rows,\n"
+        f"  coalesce(sum(case when p.n is null and not ({null}) then 1 else 0 end), 0) as unmatched_rows,\n"
+        f"  coalesce(sum(case when p.n > 1 then 1 else 0 end), 0) as rows_with_several_parents\n"
+        f"from (select {child} from {a.table}{a.filter}) c\n"
+        f"left join (select {parent}, count(*) as n from {a.parent} group by {', '.join(a.parent_key)}) p on {join}"
+    )
 
 
 def main():
@@ -128,8 +138,15 @@ def main():
     if getattr(args, "approx", False) and args.dialect == "postgres":
         parser.error("--approx is not available for postgres")
     args.filter = f"\nwhere {args.where}" if args.where else ""
-    print({"columns": columns_sql, "key": key_sql, "values": values_sql, "periods": periods_sql,
-           "relation": relation_sql}[args.part](args))
+    print(
+        {
+            "columns": columns_sql,
+            "key": key_sql,
+            "values": values_sql,
+            "periods": periods_sql,
+            "relation": relation_sql,
+        }[args.part](args)
+    )
 
 
 if __name__ == "__main__":

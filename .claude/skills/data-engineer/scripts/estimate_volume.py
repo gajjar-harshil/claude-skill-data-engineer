@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Estimate storage, load speed and partitioning from a few measured numbers.
 
-    estimate_volume.py --rows-per-day 2000000 --row-bytes 400 --history-days 1095 --growth 30 --peak 4
+estimate_volume.py --rows-per-day 2000000 --row-bytes 400 --history-days 1095 --growth 30 --peak 4
 """
+
 import argparse
 
 MB, GB = 1e6, 1e9
@@ -48,13 +49,21 @@ def main():
     p.add_argument("--rate-mb", type=float, help="measured load speed in uncompressed MB per second")
     p.add_argument("--storage-price", type=float, help="your price per compressed TB per month")
     a = p.parse_args()
-    if min(a.rows_per_day, a.row_bytes, a.runs_per_day, a.window_minutes, a.compression) <= 0 or a.growth <= -100 \
-            or a.peak < 1 or a.history_days < 0 or (a.rate_mb is not None and a.rate_mb <= 0) \
-            or (a.retention_days is not None and a.retention_days <= 0):
+    if (
+        min(a.rows_per_day, a.row_bytes, a.runs_per_day, a.window_minutes, a.compression) <= 0
+        or a.growth <= -100
+        or a.peak < 1
+        or a.history_days < 0
+        or (a.rate_mb is not None and a.rate_mb <= 0)
+        or (a.retention_days is not None and a.retention_days <= 0)
+    ):
         p.error("values must be positive, and --peak at least 1")
 
     print("ESTIMATE from the inputs given. Confirm with a test load.\n")
-    print("| When | Rows a day | Uncompressed a day | Rows kept | Compressed storage |" + (" Storage a month |" if a.storage_price else ""))
+    print(
+        "| When | Rows a day | Uncompressed a day | Rows kept | Compressed storage |"
+        + (" Storage a month |" if a.storage_price else "")
+    )
     print("| --- | --- | --- | --- | --- |" + (" --- |" if a.storage_price else ""))
     for label, years in (("Start", 0), ("1 year", 1), ("3 years", 3)):
         daily = a.rows_per_day * (1 + a.growth / 100) ** years
@@ -67,15 +76,21 @@ def main():
     worst_day = max(final_day, a.rows_per_day * a.row_bytes) * a.peak
     run = worst_day / a.runs_per_day
     needed = run / (a.window_minutes * 60) / MB
-    print(f"\nLargest run within 3 years: {size(run)} uncompressed, so it needs {needed:,.2f} MB/s to finish in {a.window_minutes:g} minutes.")
+    print(
+        f"\nLargest run within 3 years: {size(run)} uncompressed, so it needs {needed:,.2f} MB/s to finish in {a.window_minutes:g} minutes."
+    )
     if a.window_minutes * a.runs_per_day > 1440:
         print("Warning: runs would overlap, because the window is longer than the time between runs.")
     if a.rate_mb:
         arriving = worst_day / 86_400 / MB
-        print(f"At {a.rate_mb:g} MB/s that run takes {duration(run / MB / a.rate_mb)}: "
-              f"{'fits' if a.rate_mb >= needed else 'DOES NOT FIT'}.")
+        print(
+            f"At {a.rate_mb:g} MB/s that run takes {duration(run / MB / a.rate_mb)}: "
+            f"{'fits' if a.rate_mb >= needed else 'DOES NOT FIT'}."
+        )
         if a.history_days:
-            print(f"Initial history: {duration(a.rows_per_day * a.row_bytes * a.history_days / MB / a.rate_mb)} of loading.")
+            print(
+                f"Initial history: {duration(a.rows_per_day * a.row_bytes * a.history_days / MB / a.rate_mb)} of loading."
+            )
         if a.rate_mb > arriving:
             print(f"Catching up after one lost peak day: {duration(worst_day / MB / (a.rate_mb - arriving))}.")
         else:

@@ -7,6 +7,7 @@
 
 Needs PyYAML. It can't detect a change of meaning: review descriptions yourself.
 """
+
 import argparse
 import re
 import sys
@@ -17,12 +18,35 @@ try:
 except ImportError:
     sys.exit("This needs PyYAML (python3 -m pip install pyyaml).")
 
-REQUIRED = ["dataset", "version", "status", "description", "owner", "consumers", "grain", "key", "columns",
-            "freshness_hours", "change_notice_days"]
+REQUIRED = [
+    "dataset",
+    "version",
+    "status",
+    "description",
+    "owner",
+    "consumers",
+    "grain",
+    "key",
+    "columns",
+    "freshness_hours",
+    "change_notice_days",
+]
 CLASSES = {"public", "internal", "confidential", "personal", "restricted"}
-ALIASES = {"integer": "int", "int4": "int", "int8": "bigint", "int64": "bigint", "string": "varchar", "text": "varchar",
-           "character varying": "varchar", "numeric": "decimal", "number": "decimal", "bool": "boolean",
-           "float8": "double", "float64": "double", "double precision": "double"}
+ALIASES = {
+    "integer": "int",
+    "int4": "int",
+    "int8": "bigint",
+    "int64": "bigint",
+    "string": "varchar",
+    "text": "varchar",
+    "character varying": "varchar",
+    "numeric": "decimal",
+    "number": "decimal",
+    "bool": "boolean",
+    "float8": "double",
+    "float64": "double",
+    "double precision": "double",
+}
 
 
 def kind(name):
@@ -67,7 +91,11 @@ def validate(contract):
     if len(found) != len(listed):
         errors.append("columns must each have a different name")
     for name, column in found.items():
-        errors += [f"{name}: {field} is missing" for field in ("type", "description", "classification") if not column.get(field)]
+        errors += [
+            f"{name}: {field} is missing"
+            for field in ("type", "description", "classification")
+            if not column.get(field)
+        ]
         if not isinstance(column.get("required"), bool):
             errors.append(f"{name}: required must be true or false")
         if column.get("classification") and column["classification"] not in CLASSES:
@@ -133,8 +161,15 @@ def compare_versions(old, new):
 
 def logical(name):
     base = re.sub(r"\(.*", "", kind(name))
-    groups = {"integer": ("int", "bigint", "smallint", "tinyint"), "number": ("decimal", "double", "float", "real"), "boolean": ("boolean",),
-              "date": ("date",), "time": ("time",), "array": ("array",), "object": ("json", "variant", "struct", "record", "object")}
+    groups = {
+        "integer": ("int", "bigint", "smallint", "tinyint"),
+        "number": ("decimal", "double", "float", "real"),
+        "boolean": ("boolean",),
+        "date": ("date",),
+        "time": ("time",),
+        "array": ("array",),
+        "object": ("json", "variant", "struct", "record", "object"),
+    }
     if base.startswith(("timestamp", "datetime")):
         return "timestamp"
     return next((group for group, names in groups.items() if base in names), "string")
@@ -145,23 +180,46 @@ def to_odcs(contract):
     key = keys(contract)
     properties = []
     for name, column in columns(contract).items():
-        item = {"name": column["name"], "logicalType": logical(column["type"]), "physicalType": str(column["type"]),
-                "required": column["required"], "description": column["description"], "classification": column["classification"]}
+        item = {
+            "name": column["name"],
+            "logicalType": logical(column["type"]),
+            "physicalType": str(column["type"]),
+            "required": column["required"],
+            "description": column["description"],
+            "classification": column["classification"],
+        }
         if name in key:
             item.update(primaryKey=True, primaryKeyPosition=key.index(name) + 1)
         if column.get("allowed"):
-            item["quality"] = [{"type": "text", "description": "Allowed values: " + ", ".join(map(str, column["allowed"]))}]
+            item["quality"] = [
+                {"type": "text", "description": "Allowed values: " + ", ".join(map(str, column["allowed"]))}
+            ]
         properties.append(item)
-    table = {"name": contract["dataset"], "physicalType": "table", "description": contract["description"],
-             "dataGranularityDescription": contract["grain"], "properties": properties}
+    table = {
+        "name": contract["dataset"],
+        "physicalType": "table",
+        "description": contract["description"],
+        "dataGranularityDescription": contract["grain"],
+        "properties": properties,
+    }
     if contract.get("quality"):
         table["quality"] = [{"type": "text", "description": str(rule)} for rule in contract["quality"]]
-    result = {"apiVersion": "v3.1.0", "kind": "DataContract", "id": contract["dataset"], "name": contract["dataset"],
-              "version": str(contract["version"]), "status": contract["status"], "description": {"purpose": contract["description"]},
-              "team": {"name": contract["owner"]}, "schema": [table],
-              "slaProperties": [{"property": "latency", "value": contract["freshness_hours"], "unit": "h"}],
-              "customProperties": [{"property": "changeNoticeDays", "value": contract["change_notice_days"]},
-                                   {"property": "consumers", "value": contract["consumers"]}]}
+    result = {
+        "apiVersion": "v3.1.0",
+        "kind": "DataContract",
+        "id": contract["dataset"],
+        "name": contract["dataset"],
+        "version": str(contract["version"]),
+        "status": contract["status"],
+        "description": {"purpose": contract["description"]},
+        "team": {"name": contract["owner"]},
+        "schema": [table],
+        "slaProperties": [{"property": "latency", "value": contract["freshness_hours"], "unit": "h"}],
+        "customProperties": [
+            {"property": "changeNoticeDays", "value": contract["change_notice_days"]},
+            {"property": "consumers", "value": contract["consumers"]},
+        ],
+    }
     if contract.get("contact"):
         result["support"] = [{"channel": str(contract["contact"])}]
     return result
@@ -196,7 +254,9 @@ def main():
         sys.exit("Fix:\n" + "\n".join(f"- {error}" for error in errors))
     print("Contract is valid.")
     if args.export_odcs:
-        args.export_odcs.write_text(yaml.safe_dump(to_odcs(contract), sort_keys=False, allow_unicode=True), encoding="utf-8")
+        args.export_odcs.write_text(
+            yaml.safe_dump(to_odcs(contract), sort_keys=False, allow_unicode=True), encoding="utf-8"
+        )
         print(f"Wrote {args.export_odcs}")
 
 

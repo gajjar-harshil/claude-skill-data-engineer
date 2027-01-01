@@ -8,6 +8,7 @@
 It reads SQL (including dbt ref and source) and table reads in Python. It can't see
 names built at run time, dashboards, or users' own queries: check those separately.
 """
+
 import argparse
 import os
 import re
@@ -15,7 +16,18 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-SKIP = {".git", ".claude", "target", "dbt_packages", "node_modules", "venv", ".venv", "__pycache__", "data-docs", "site-packages"}
+SKIP = {
+    ".git",
+    ".claude",
+    "target",
+    "dbt_packages",
+    "node_modules",
+    "venv",
+    ".venv",
+    "__pycache__",
+    "data-docs",
+    "site-packages",
+}
 NAME = r"[\"`\[]?[A-Za-z_][\w$]*[\"`\]]?(?:\s*\.\s*[\"`\[]?[A-Za-z_][\w$-]*[\"`\]]?)*"
 NOT_TABLES = {"select", "unnest", "lateral", "values", "table", "generate_series", "flatten", "set", "the", "where"}
 
@@ -33,13 +45,30 @@ def blank(text, pattern):
 def read_sql(path, text):
     """Return ({targets}, [(source, line)])."""
     text = blank(text, r"/\*.*?\*/|\{#.*?#\}|--[^\n]*")
-    ctes = {clean(m[1]) for m in re.finditer(r"(?:\bwith(?:\s+recursive)?|,)\s+(" + NAME + r")\s*(?:\([^)]*\)\s*)?as\s*(?:not\s+materialized\s*|materialized\s*)?\(",
-                                              text, re.I)}
-    targets = {clean(m[1]) for m in re.finditer(
-        r"\b(?:create\s+(?:or\s+replace\s+)?(?:transient\s+|temporary\s+|temp\s+|materialized\s+|dynamic\s+|external\s+)*(?:table|view)"
-        r"(?:\s+if\s+not\s+exists)?|insert\s+(?:into|overwrite)(?:\s+table)?|merge\s+into)\s+(" + NAME + ")", text, re.I)}
+    ctes = {
+        clean(m[1])
+        for m in re.finditer(
+            r"(?:\bwith(?:\s+recursive)?|,)\s+("
+            + NAME
+            + r")\s*(?:\([^)]*\)\s*)?as\s*(?:not\s+materialized\s*|materialized\s*)?\(",
+            text,
+            re.I,
+        )
+    }
+    targets = {
+        clean(m[1])
+        for m in re.finditer(
+            r"\b(?:create\s+(?:or\s+replace\s+)?(?:transient\s+|temporary\s+|temp\s+|materialized\s+|dynamic\s+|external\s+)*(?:table|view)"
+            r"(?:\s+if\s+not\s+exists)?|insert\s+(?:into|overwrite)(?:\s+table)?|merge\s+into)\s+(" + NAME + ")",
+            text,
+            re.I,
+        )
+    }
     sources = []
-    for m in re.finditer(r"\bref\(\s*['\"][^'\"]+['\"]\s*(?:,\s*['\"]([^'\"]+)['\"])?|\bsource\(\s*['\"][^'\"]+['\"]\s*,\s*['\"]([^'\"]+)['\"]", text):
+    for m in re.finditer(
+        r"\bref\(\s*['\"][^'\"]+['\"]\s*(?:,\s*['\"]([^'\"]+)['\"])?|\bsource\(\s*['\"][^'\"]+['\"]\s*,\s*['\"]([^'\"]+)['\"]",
+        text,
+    ):
         name = m[1] or m[2] or re.search(r"['\"]([^'\"]+)", m[0])[1]
         sources.append((clean(name), text.count("\n", 0, m.start()) + 1))
     is_dbt = bool(sources) or "{{" in text
@@ -56,7 +85,9 @@ def read_python(text):
     sources, targets = [], set()
     for number, line in enumerate(text.splitlines(), 1):
         line = re.sub(r"(^|\s)#.*", "", line)
-        for m in re.finditer(r"(?:\.table|read_sql_table|read_gbq|DeltaTable\.forName)\(\s*(?:spark\s*,\s*)?['\"]([\w.$-]+)['\"]", line):
+        for m in re.finditer(
+            r"(?:\.table|read_sql_table|read_gbq|DeltaTable\.forName)\(\s*(?:spark\s*,\s*)?['\"]([\w.$-]+)['\"]", line
+        ):
             sources.append((clean(m[1]), number))
         for m in re.finditer(r"(?:saveAsTable|insertInto|to_sql|writeTo)\(\s*['\"]([\w.$-]+)['\"]", line):
             targets.add(clean(m[1]))
@@ -70,7 +101,11 @@ def scan(root):
         folders[:] = sorted(d for d in folders if d not in SKIP)
         for name in sorted(files):
             path = Path(folder, name)
-            if path.suffix not in (".sql", ".py", ".yml", ".yaml") or path.is_symlink() or path.stat().st_size > 2_000_000:
+            if (
+                path.suffix not in (".sql", ".py", ".yml", ".yaml")
+                or path.is_symlink()
+                or path.stat().st_size > 2_000_000
+            ):
                 continue
             text = path.read_text(errors="ignore")
             relative = path.relative_to(root)
@@ -117,15 +152,23 @@ def main():
     if args.all:
         print("| Table | Built in | Direct sources |\n| --- | --- | --- |")
         for name in sorted(built):
-            print(f"| {name} | {', '.join(map(str, sorted(built[name])))} | {', '.join(sorted({s for s, _ in up.get(name, [])})) or 'none found'} |")
+            print(
+                f"| {name} | {', '.join(map(str, sorted(built[name])))} | {', '.join(sorted({s for s, _ in up.get(name, [])})) or 'none found'} |"
+            )
         return
     table = clean(args.table)
     if table not in built and table not in down:
-        sys.exit(f"{table} isn't built or read by any code found. Check the name, or it may be used only outside this project.")
-    print(f"# {table}\nBuilt in: {', '.join(map(str, sorted(built.get(table, [])))) or 'not built here, so it is a source'}")
+        sys.exit(
+            f"{table} isn't built or read by any code found. Check the name, or it may be used only outside this project."
+        )
+    print(
+        f"# {table}\nBuilt in: {', '.join(map(str, sorted(built.get(table, [])))) or 'not built here, so it is a source'}"
+    )
     duplicates = len(built.get(table, [])) > 1
     if duplicates:
-        print("Note: several files build a table with this name. Names are matched without schema, so check which is meant.")
+        print(
+            "Note: several files build a table with this name. Names are matched without schema, so check which is meant."
+        )
     affected = set()
     for title, graph in (("Upstream", up), ("Downstream", down)):
         rows = list(walk(table, graph))
@@ -135,7 +178,8 @@ def main():
             if title == "Downstream":
                 affected.add(name)
     files = {f for name in affected | {table} for f in built.get(name, [])} | {
-        Path(place.rsplit(":", 1)[0]) for _, place in down.get(table, [])}
+        Path(place.rsplit(":", 1)[0]) for _, place in down.get(table, [])
+    }
     if args.column:
         print(f"\n## Lines that mention {args.column}")
         pattern = re.compile(rf"(?<![\w$]){re.escape(args.column)}(?![\w$])", re.I)
@@ -148,7 +192,9 @@ def main():
             print(f"SELECT * hides use of this column in: {', '.join(stars)}")
     word = re.compile(rf"(?<![\w$]){re.escape(table)}(?![\w$])", re.I)
     mentions = [str(p) for p, text in sorted(texts.items()) if p not in files and word.search(text)]
-    print(f"\n## Also mentioned in (tests, settings, schedules)\n{chr(10).join('- ' + m for m in mentions) or 'nothing found'}")
+    print(
+        f"\n## Also mentioned in (tests, settings, schedules)\n{chr(10).join('- ' + m for m in mentions) or 'nothing found'}"
+    )
 
 
 if __name__ == "__main__":

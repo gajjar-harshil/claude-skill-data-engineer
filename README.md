@@ -1,5 +1,9 @@
 # Data Toolkit for Claude Code
 
+[![CI](https://github.com/gajjar-harshil/claude-skill-data-engineer/actions/workflows/ci.yml/badge.svg)](https://github.com/gajjar-harshil/claude-skill-data-engineer/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 ![You share the purpose and domain knowledge and approve the plan; the toolkit studies the data, builds, tests, documents and monitors; you approve going live and get a running pipeline, dashboard and data for models](assets/banner.svg)
 
 **You share the purpose and domain knowledge. It does the data engineering.**
@@ -25,7 +29,6 @@ You say what it is for, explain how your business works, and approve the plan. C
 - [Safety](#safety)
 - [What it adds to your project](#what-it-adds-to-your-project)
 - [Limitations](#limitations)
-- [Development](#development)
 - [Contributing](#contributing)
 - [Data sources](#data-sources)
 - [License](#license)
@@ -47,7 +50,26 @@ You say what it is for, explain how your business works, and approve the plan. C
 - PyYAML, for data contracts and the tests: `python3 -m pip install pyyaml`
 - To query a database: a client that is already signed in (`psql`, `snow`, `bq`, `dbt` or `duckdb`)
 
-**Install**
+**Install as a plugin**
+
+Type this in Claude Code:
+
+```text
+/plugin install data-toolkit --marketplace gajjar-harshil/claude-skill-data-engineer
+```
+
+On versions before 2.1.275, use two commands:
+
+```text
+/plugin marketplace add gajjar-harshil/claude-skill-data-engineer
+/plugin install data-toolkit@data-toolkit
+```
+
+Plugin skills carry the plugin's name, so `/magicrun` becomes `/data-toolkit:magicrun`. The rest of this README uses the short names.
+
+**Or copy the files into a project**
+
+Choose this to edit the skills, or to commit them with your project so your team gets them too.
 
 ```bash
 git clone https://github.com/gajjar-harshil/claude-skill-data-engineer.git
@@ -55,7 +77,9 @@ cd claude-skill-data-engineer
 python3 install.py /path/to/your/project    # one project
 ```
 
-To install for every project on your computer, use `python3 install.py --global` instead. Choose one of the two for each project, or the hooks run twice.
+To copy them for every project on your computer, use `python3 install.py --global` instead.
+
+Use only one of these methods for each project: plugin, project copy or global copy. Otherwise the hooks run twice and skills appear twice.
 
 **Start**
 
@@ -68,6 +92,15 @@ Open a new Claude Code session in your project and run:
 It finds your tools and environments, and asks which databases must never be changed.
 
 **Update**
+
+For the plugin, run these in a terminal, then start a new session:
+
+```bash
+claude plugin marketplace update data-toolkit
+claude plugin update data-toolkit@data-toolkit
+```
+
+For copied files:
 
 ```bash
 git pull
@@ -226,7 +259,7 @@ Your protected databases are listed in `.claude/data-guard.json`, which `/setup-
 ```text
 your-project/
 ├── CLAUDE.md                 project facts: platform, environments, commands
-├── .claude/                  skills, agents, hooks and settings
+├── .claude/                  your protected databases and environments; also the skills, agents and hooks if you copied them
 └── knowledge/                created as you work
     ├── INDEX.md              what is known, loaded in every session
     ├── changelog.md          what changed, why, and the effect on numbers
@@ -246,35 +279,11 @@ Commit `knowledge/` so your team shares it. The files are plain Markdown and CSV
 - The experiment script covers standard two-group tests only.
 - Developed and tested on Linux. macOS and Windows are untested.
 
-## Development
-
-```text
-.claude/skills/     one folder per skill: SKILL.md, guides, templates, scripts
-.claude/agents/     one file per agent
-.claude/hooks/      safety and session hooks
-install.py          installer
-tests/              automated tests
-```
-
-Run the tests from the repository root:
-
-```bash
-python3 -m unittest discover tests
-```
-
-See [CHANGELOG.md](CHANGELOG.md) for what has changed.
-
 ## Contributing
 
-Issues and pull requests are welcome.
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, rules, checks and releases. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
-1. Keep everything generic. Leave out company names, database names, credentials and real data.
-2. Put shared rules in `.claude/skills/data-engineer/SKILL.md` rather than repeating them.
-3. Prefer improving an existing skill to adding a new one.
-4. Add a test for each script you add or change, and run the full set.
-5. Record the change in [CHANGELOG.md](CHANGELOG.md) under "Unreleased". List a new skill or agent in this README too.
-
-When reporting a problem, describe what you asked, what happened and what you expected. Remove credentials and real data first.
+Versions follow [Semantic Versioning](https://semver.org/), and [CHANGELOG.md](CHANGELOG.md) lists what has changed.
 
 ## Data sources
 

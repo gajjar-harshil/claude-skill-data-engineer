@@ -14,10 +14,10 @@ If no environment was named, ask. Deploy to that one only.
 Fix the exact version first, such as a commit. Then check that it has passed the earlier environments:
 
 ```bash
-python3 .claude/skills/manage-environments/scripts/environments.py can-deploy --env <environment> --version <commit>
+python3 "${CLAUDE_SKILL_DIR}/../manage-environments/scripts/environments.py" can-deploy --env <environment> --version <commit>
 ```
 
-With a global install, the script is in the same place under your home folder. If the project has no `.claude/environments.json`, offer to create it with the `manage-environments` skill. If the check fails, stop. Only the user can approve an exception, and it is recorded with the reason.
+If that path isn't filled in, look for the `manage-environments` skill's folder beside this one. If the project has no `.claude/environments.json`, offer to create it with the `manage-environments` skill. If the check fails, stop. Only the user can approve an exception, and it is recorded with the reason.
 
 **Before**
 1. Find the project's documented deploy method and follow it. If there is none, propose one and wait.

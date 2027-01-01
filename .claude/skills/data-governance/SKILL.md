@@ -37,7 +37,7 @@ column,classification,purpose,protection,who_can_read,retention,deletion,owner_r
 python3 "${CLAUDE_SKILL_DIR}/scripts/check_governance.py" knowledge/governance/orders.csv --columns "id,email,amount"
 ```
 
-If that path isn't filled in, look under `.claude/skills/data-governance/` in the project or your home folder. The check finds missing rules and names that look more sensitive than their class. It can't judge whether the rules satisfy a law.
+If that path isn't filled in, look under `.claude/skills/data-governance/` in the project, your home folder or the plugin's folder. The check finds missing rules and names that look more sensitive than their class. It can't judge whether the rules satisfy a law.
 
 ## 3. Build the rules into the pipeline
 Read [reference.md](reference.md) for the techniques.

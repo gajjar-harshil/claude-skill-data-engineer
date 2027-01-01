@@ -45,7 +45,7 @@ For CSV, TSV, JSON or JSON Lines files (nested objects become `parent.child` col
 python3 "${CLAUDE_SKILL_DIR}/scripts/profile_file.py" data.csv --key order_id
 ```
 
-For Parquet, query the file with DuckDB. If a path above isn't filled in, look under `.claude/skills/understand-data/` in the project or your home folder.
+For Parquet, query the file with DuckDB. If a path above isn't filled in, look under `.claude/skills/understand-data/` in the project, your home folder or the plugin's folder.
 
 ## 4. Interpret
 Answer each from evidence:

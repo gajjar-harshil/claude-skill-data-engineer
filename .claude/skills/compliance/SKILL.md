@@ -36,7 +36,7 @@ C="${CLAUDE_SKILL_DIR}/scripts/compliance.py"
 python3 "$C" questions
 ```
 
-If that path isn't filled in, look under `.claude/skills/compliance/` in the project or your home folder.
+If that path isn't filled in, look under `.claude/skills/compliance/` in the project, your home folder or the plugin's folder.
 
 Answer what you can from the profile, requirements and knowledge base, and ask the user the rest in plain words. Write `knowledge/compliance/facts.json`:
 

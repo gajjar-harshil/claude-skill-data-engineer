@@ -7,6 +7,7 @@ Nested JSON objects become parent.child columns; lists are kept whole as one val
 Columns whose names suggest personal data are masked automatically.
 Distinct counts stop at 100,000 per column and are then shown with a +.
 """
+
 import argparse
 import csv
 import json
@@ -17,8 +18,11 @@ from pathlib import Path
 
 CAP = 100_000
 MISSING = {"", "null", "none", "na", "n/a", "nan", "-", "?"}
-PERSONAL = re.compile(r"e?mail|phone|mobile|(first|last|full|customer|contact|user)_?name|address|birth|dob|ssn|passport|"
-                      r"national_?id|iban|card_?(no|num)|password|token|secret", re.I)
+PERSONAL = re.compile(
+    r"e?mail|phone|mobile|(first|last|full|customer|contact|user)_?name|address|birth|dob|ssn|passport|"
+    r"national_?id|iban|card_?(no|num)|password|token|secret",
+    re.I,
+)
 NUMBER = re.compile(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?")
 
 
@@ -83,7 +87,9 @@ def read_rows(path, encoding, delimiter):
             try:
                 data = json.load(handle)
             except ValueError as error:
-                raise SystemExit(f"Not valid JSON: {error}. If it has one object per line, rename it to .jsonl.")
+                raise SystemExit(
+                    f"Not valid JSON: {error}. If it has one object per line, rename it to .jsonl."
+                ) from None
             for row in data if isinstance(data, list) else [data]:
                 yield (flatten(row), None) if isinstance(row, dict) else (None, "not a JSON object")
             return
@@ -107,7 +113,11 @@ def read_rows(path, encoding, delimiter):
         for row in reader:
             if not row:
                 continue
-            yield (dict(zip(header, row)), None) if len(row) == len(header) else (None, "wrong number of columns")
+            yield (
+                (dict(zip(header, row, strict=True)), None)
+                if len(row) == len(header)
+                else (None, "wrong number of columns")
+            )
 
 
 def main():
@@ -120,7 +130,9 @@ def main():
     parser.add_argument("--max-rows", type=int, help="stop after this many rows")
     args = parser.parse_args()
     if args.file.suffix.lower() not in (".csv", ".tsv", ".txt", ".json", ".jsonl", ".ndjson"):
-        parser.error("supported: .csv, .tsv, .txt, .json, .jsonl, .ndjson; for a folder of documents use profile_folder.py")
+        parser.error(
+            "supported: .csv, .tsv, .txt, .json, .jsonl, .ndjson; for a folder of documents use profile_folder.py"
+        )
 
     encoding = args.encoding
     if not encoding:
@@ -187,10 +199,16 @@ def main():
         if mask:
             notes.append("masked")
         common = "; ".join(f"{v[:30]} ({n})" for v, n in c.values.most_common(3))
-        cells = [name, f"{100 * c.missing / good:.1f}" if good else "", f"{len(c.values)}{'+' if c.full else ''}",
-                 ", ".join(f"{k} {n}" for k, n in c.kinds.most_common()),
-                 "" if mask or not c.low else c.low[2], "" if mask or not c.high else c.high[2],
-                 "" if mask else common, ", ".join(notes)]
+        cells = [
+            name,
+            f"{100 * c.missing / good:.1f}" if good else "",
+            f"{len(c.values)}{'+' if c.full else ''}",
+            ", ".join(f"{k} {n}" for k, n in c.kinds.most_common()),
+            "" if mask or not c.low else c.low[2],
+            "" if mask or not c.high else c.high[2],
+            "" if mask else common,
+            ", ".join(notes),
+        ]
         print("| " + " | ".join(str(x).replace("|", "\\|").replace("\n", " ") for x in cells) + " |")
 
 

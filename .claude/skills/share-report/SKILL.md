@@ -15,7 +15,7 @@ Short answers stay in the chat. Make a page when the result has several sections
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/report.py" page findings.md --out reports/2027-01-15-orders-quality.html
    ```
-   If that path isn't filled in, look under `.claude/skills/share-report/` in the project or your home folder.
+   If that path isn't filled in, look under `.claude/skills/share-report/` in the project, your home folder or the plugin's folder.
 3. In the chat, give the conclusion in two or three sentences, and the path.
 
 Every report has the same order, so that readers learn where to look:

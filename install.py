@@ -8,6 +8,7 @@
 Existing files that differ are left alone unless --update is given, in which
 case the old version is kept beside it as <name>.bak, .bak2 and so on. Settings are merged.
 """
+
 import argparse
 import json
 import shutil

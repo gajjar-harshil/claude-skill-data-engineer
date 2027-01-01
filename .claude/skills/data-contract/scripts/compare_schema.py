@@ -6,13 +6,29 @@
 Exits with an error when a change is breaking. It sees names, types and order only,
 so a change of meaning, unit, grain or values needs a person.
 """
+
 import argparse
 import re
 import sys
 
-ALIASES = {"integer": "int", "int4": "int", "int8": "bigint", "int64": "bigint", "int2": "smallint", "string": "varchar",
-           "text": "varchar", "character varying": "varchar", "numeric": "decimal", "number": "decimal", "bool": "boolean",
-           "float8": "double", "float64": "double", "double precision": "double", "float4": "float", "real": "float"}
+ALIASES = {
+    "integer": "int",
+    "int4": "int",
+    "int8": "bigint",
+    "int64": "bigint",
+    "int2": "smallint",
+    "string": "varchar",
+    "text": "varchar",
+    "character varying": "varchar",
+    "numeric": "decimal",
+    "number": "decimal",
+    "bool": "boolean",
+    "float8": "double",
+    "float64": "double",
+    "double precision": "double",
+    "float4": "float",
+    "real": "float",
+}
 WIDER = [["tinyint", "smallint", "int", "bigint"], ["float", "double"]]
 
 
@@ -56,10 +72,14 @@ def main():
         result = judge(column, args.new[name])
         if result != "same":
             (breaking if result == "breaking" else check).append(
-                f"{name}: {column[2]} to {args.new[name][2]}" + (" is wider; check typed code, files and extracts" if result == "wider" else ""))
+                f"{name}: {column[2]} to {args.new[name][2]}"
+                + (" is wider; check typed code, files and extracts" if result == "wider" else "")
+            )
     kept = [name for name in args.new if name in args.old]
-    if kept != [name for name in args.old if name in args.new] or list(args.new)[:len(kept)] != kept:
-        check.append("column order changed or a column was added in the middle; breaks files and inserts that go by position")
+    if kept != [name for name in args.old if name in args.new] or list(args.new)[: len(kept)] != kept:
+        check.append(
+            "column order changed or a column was added in the middle; breaks files and inserts that go by position"
+        )
     added = [name for name in args.new if name not in args.old]
     if added:
         check.append(f"added: {', '.join(added)}; check uses of SELECT * and unions")

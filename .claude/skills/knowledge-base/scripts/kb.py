@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Keep a project's data knowledge in knowledge/, one Markdown file per fact.
 
-    kb.py add --kind meaning --title "..." --subject orders.status --applies-to project --here "..." --source user
-    kb.py add ... --replaces old-entry
-    kb.py find "order status"
-    kb.py index
-    kb.py check
+kb.py add --kind meaning --title "..." --subject orders.status --applies-to project --here "..." --source user
+kb.py add ... --replaces old-entry
+kb.py find "order status"
+kb.py index
+kb.py check
 """
+
 import argparse
 import re
 import sys
@@ -60,8 +61,10 @@ def rule_in(body):
 
 def line_for(path, fields, body):
     mark = "" if fields["status"] == "confirmed" else f" [{fields['status'].upper()}]"
-    return (f"- [{fields['title']}]({path.name}){mark} ({fields['subject']}; applies to: {fields['applies_to']}): "
-            f"{rule_in(body)[:240]}")
+    return (
+        f"- [{fields['title']}]({path.name}){mark} ({fields['subject']}; applies to: {fields['applies_to']}): "
+        f"{rule_in(body)[:240]}"
+    )
 
 
 def build_index(folder):
@@ -71,13 +74,32 @@ def build_index(folder):
         group = [line_for(*e) for e in good if e[1]["kind"] == kind and e[1]["status"] != "replaced"]
         if group:
             lines += [f"## {kind}", *group, ""]
-    for name, label in (("requirements", "Requirements"), ("profiles", "Data profile"), ("mappings", "Source-to-target mapping"), ("governance", "Governance register"), ("compliance", "Compliance controls"), ("incidents", "Incident"), ("datasets", "ML data card"), ("experiments", "Experiment"), ("models", "Model card"), ("tests", "Pipeline test plan"), ("runs", "Guided run")):
+    for name, label in (
+        ("requirements", "Requirements"),
+        ("profiles", "Data profile"),
+        ("mappings", "Source-to-target mapping"),
+        ("governance", "Governance register"),
+        ("compliance", "Compliance controls"),
+        ("incidents", "Incident"),
+        ("datasets", "ML data card"),
+        ("experiments", "Experiment"),
+        ("models", "Model card"),
+        ("tests", "Pipeline test plan"),
+        ("runs", "Guided run"),
+    ):
         files = sorted(p for p in (folder / name).glob("*") if p.suffix in (".md", ".csv"))
         if files:
             lines += [f"## {name}", *(f"- {label}: [{p.stem}]({name}/{p.name})" for p in files), ""]
-    logs = [f"- {label}: [{name}]({name})" for name, label in (
-        ("changelog.md", "What changed, why, and the effect on numbers"), ("releases.csv", "What was deployed where"),
-        ("alerts.csv", "Alerts"), ("reconciliation.csv", "Reconciliation results")) if (folder / name).is_file()]
+    logs = [
+        f"- {label}: [{name}]({name})"
+        for name, label in (
+            ("changelog.md", "What changed, why, and the effect on numbers"),
+            ("releases.csv", "What was deployed where"),
+            ("alerts.csv", "Alerts"),
+            ("reconciliation.csv", "Reconciliation results"),
+        )
+        if (folder / name).is_file()
+    ]
     if logs:
         lines += ["## logs", *logs, ""]
     (folder / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
@@ -107,7 +129,10 @@ def check(folder):
                 found.append(f"{path.name}: names {name}, which doesn't exist")
         if f"({path.name})" not in listed:
             found.append(f"{path.name}: not in the index. Run 'index'")
-    print("\n".join(f"- {item}" for item in found) or "Nothing looks outdated. This doesn't compare entries with the data.")
+    print(
+        "\n".join(f"- {item}" for item in found)
+        or "Nothing looks outdated. This doesn't compare entries with the data."
+    )
 
 
 def add(args, folder):
@@ -124,9 +149,15 @@ def add(args, folder):
             sys.exit(f"No entry named {args.replaces}.")
         old_fields, old_body = read(old)
     folder.mkdir(parents=True, exist_ok=True)
-    fields = {"title": one_line(args.title), "kind": args.kind, "subject": one_line(args.subject),
-              "applies_to": one_line(args.applies_to), "status": args.status, "source": one_line(args.source),
-              "date": date.today().isoformat()}
+    fields = {
+        "title": one_line(args.title),
+        "kind": args.kind,
+        "subject": one_line(args.subject),
+        "applies_to": one_line(args.applies_to),
+        "status": args.status,
+        "source": one_line(args.source),
+        "date": date.today().isoformat(),
+    }
     if old:
         fields["replaces"] = old.stem
     body = f"\n**Here:** {one_line(args.here)}\n"

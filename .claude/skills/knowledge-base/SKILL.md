@@ -28,7 +28,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/kb.py" add --kind use-case \
   --source "user"
 ```
 
-If that path isn't filled in, look under `.claude/skills/knowledge-base/` in the project or your home folder. Run it from the project root.
+If that path isn't filled in, look under `.claude/skills/knowledge-base/` in the project, your home folder or the plugin's folder. Run it from the project root.
 
 | Kind | Save when |
 | --- | --- |

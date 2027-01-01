@@ -40,7 +40,7 @@ Keep the order and facts in `.claude/environments.json`, lowest first. Names of 
 python3 "${CLAUDE_SKILL_DIR}/scripts/environments.py" check
 ```
 
-If that path isn't filled in, look under `.claude/skills/manage-environments/` in the project or your home folder. Run it from the project root. It finds shared databases and identities, real data in lower environments, and gaps in the safety hook's list. It reads only this file, so confirm the real permissions separately.
+If that path isn't filled in, look under `.claude/skills/manage-environments/` in the project, your home folder or the plugin's folder. Run it from the project root. It finds shared databases and identities, real data in lower environments, and gaps in the safety hook's list. It reads only this file, so confirm the real permissions separately.
 
 ## 4. Move changes up
 One built version moves dev, QA, UAT, production, in that order, without being rebuilt. The `/deploy` command uses the release log in `knowledge/releases.csv` to check this.

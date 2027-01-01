@@ -9,6 +9,7 @@ and the Digital Privacy Regulations register (independent, run by a consultancy)
 Only plain facts are kept: law name, year, status, authority and protection level.
 Nothing about the project is sent.
 """
+
 import argparse
 import csv
 import io
@@ -21,13 +22,37 @@ from pathlib import Path
 CNIL = "https://www.data.gouv.fr/api/1/datasets/5728c163c751df28b64e291f/"
 REGISTER = "https://digitalprivacyregs.com/data/"
 OUT = Path(__file__).resolve().parent.parent / "countries.json"
-STATUS = {"inforce": "in force", "adopted": "adopted, not fully operating", "sectoral": "partial rules only", "bill": "bill only",
-          "none": "no general law found"}
+STATUS = {
+    "inforce": "in force",
+    "adopted": "adopted, not fully operating",
+    "sectoral": "partial rules only",
+    "bill": "bill only",
+    "none": "no general law found",
+}
 # In the CNIL list only. French outermost regions are part of the EU; the other French territories are not.
-TERRITORIES = {"BM": "Bermuda", "EH": "Western Sahara", "FO": "Faroe Islands", "GF": "French Guiana", "GG": "Guernsey", "GI": "Gibraltar",
-               "GL": "Greenland", "GP": "Guadeloupe", "IM": "Isle of Man", "JE": "Jersey", "KY": "Cayman Islands", "MQ": "Martinique",
-               "NC": "New Caledonia", "PF": "French Polynesia", "PR": "Puerto Rico", "PS": "Palestine", "RE": "Reunion",
-               "TF": "French Southern Territories", "VA": "Vatican City", "XK": "Kosovo", "YT": "Mayotte"}
+TERRITORIES = {
+    "BM": "Bermuda",
+    "EH": "Western Sahara",
+    "FO": "Faroe Islands",
+    "GF": "French Guiana",
+    "GG": "Guernsey",
+    "GI": "Gibraltar",
+    "GL": "Greenland",
+    "GP": "Guadeloupe",
+    "IM": "Isle of Man",
+    "JE": "Jersey",
+    "KY": "Cayman Islands",
+    "MQ": "Martinique",
+    "NC": "New Caledonia",
+    "PF": "French Polynesia",
+    "PR": "Puerto Rico",
+    "PS": "Palestine",
+    "RE": "Reunion",
+    "TF": "French Southern Territories",
+    "VA": "Vatican City",
+    "XK": "Kosovo",
+    "YT": "Mayotte",
+}
 PARENT = {"GF": "FR", "GP": "FR", "MQ": "FR", "RE": "FR", "YT": "FR", "NC": "FR", "PF": "FR", "TF": "FR", "PR": "US"}
 
 
@@ -52,17 +77,30 @@ def build(cnil_rows, register_rows, register):
         level = levels.get(code)
         has_law = item["status"] in ("inforce", "adopted")
         result[code] = {
-            "name": item["name"], "status": STATUS[item["status"]], "law": item["primary_law"], "year": item["year"],
-            "authority": item["authority"], "eu_adequate": {"Pays adéquat": "yes", "Pays en adéquation partielle": "partly"}.get(
-                level, "member" if level and level.startswith("Pays membre") else "no"),
-            "sources_agree": bool(level) and has_law == (level != "Pas de loi"), "profile": item["url"]}
+            "name": item["name"],
+            "status": STATUS[item["status"]],
+            "law": item["primary_law"],
+            "year": item["year"],
+            "authority": item["authority"],
+            "eu_adequate": {"Pays adéquat": "yes", "Pays en adéquation partielle": "partly"}.get(
+                level, "member" if level and level.startswith("Pays membre") else "no"
+            ),
+            "sources_agree": bool(level) and has_law == (level != "Pas de loi"),
+            "profile": item["url"],
+        }
     for code, name in TERRITORIES.items():
         if code in levels and code not in result:
             level = levels[code]
             result[code] = {
-                "name": name, "status": "no general law found" if level == "Pas de loi" else "in force", "law": None, "year": None,
-                "authority": None, "eu_adequate": {"Pays adéquat": "yes", "Pays en adéquation partielle": "partly"}.get(level, "no"),
-                "sources_agree": False, "profile": "https://cnil.fr/en/data-protection-around-the-world"}
+                "name": name,
+                "status": "no general law found" if level == "Pas de loi" else "in force",
+                "law": None,
+                "year": None,
+                "authority": None,
+                "eu_adequate": {"Pays adéquat": "yes", "Pays en adéquation partielle": "partly"}.get(level, "no"),
+                "sources_agree": False,
+                "profile": "https://cnil.fr/en/data-protection-around-the-world",
+            }
             if code in PARENT:
                 result[code]["see"] = PARENT[code]
     return dict(sorted(result.items()))
@@ -85,14 +123,23 @@ def main():
     for code in sorted(set(old) | set(countries)):
         before, after = old.get(code), countries.get(code)
         if old and before != after:
-            keys = [k for k in (after or {}) if (before or {}).get(k) != after[k]] if before and after else ["added" if after else "removed"]
+            keys = (
+                [k for k in (after or {}) if (before or {}).get(k) != after[k]]
+                if before and after
+                else ["added" if after else "removed"]
+            )
             print(f"{code} {(after or before)['name']}: {', '.join(keys)}")
             if before and after and {"status", "law"} & set(keys):
                 print(f"   was: {before['status']}, {before['law']}\n   now: {after['status']}, {after['law']}")
-    data = {"note": "Summary from public lists, not legal advice. Confirm at the official source.", "fetched": date.today().isoformat(),
-            "sources": {"CNIL, data protection around the world (Licence Ouverte)": newest["last_modified"][:10],
-                        "Digital Privacy Regulations register, digitalprivacyregs.com": register["updated"]},
-            "countries": countries}
+    data = {
+        "note": "Summary from public lists, not legal advice. Confirm at the official source.",
+        "fetched": date.today().isoformat(),
+        "sources": {
+            "CNIL, data protection around the world (Licence Ouverte)": newest["last_modified"][:10],
+            "Digital Privacy Regulations register, digitalprivacyregs.com": register["updated"],
+        },
+        "countries": countries,
+    }
     print(f"{len(countries)} countries and territories. " + ("Nothing written." if args.dry_run else "Written."))
     if not args.dry_run:
         OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

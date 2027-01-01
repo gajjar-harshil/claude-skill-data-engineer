@@ -55,7 +55,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/check_mapping.py" knowledge/mappings/fct_or
   --source "raw.orders=id,status,amount" --target "order_id,status,amount"
 ```
 
-If that path isn't filled in, look under `.claude/skills/map-source-to-target/` in the project or your home folder.
+If that path isn't filled in, look under `.claude/skills/map-source-to-target/` in the project, your home folder or the plugin's folder.
 
 Also write down the table-level rules that don't fit a column: joins and their order, row filters, deduplication, and load pattern.
 

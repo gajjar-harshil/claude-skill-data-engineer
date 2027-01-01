@@ -57,7 +57,7 @@ Raise these as soon as you see them, each with a suggestion:
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/scripts/check_requirements.py" knowledge/requirements/<name>.md --stage design
 ```
-If that path isn't filled in, look under `.claude/skills/gather-requirements/` in the project or your home folder.
+If that path isn't filled in, look under `.claude/skills/gather-requirements/` in the project, your home folder or the plugin's folder.
 
 | Stage | Passes when |
 | --- | --- |

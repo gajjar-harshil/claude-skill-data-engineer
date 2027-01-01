@@ -7,16 +7,28 @@
 history.csv has a 'date' column (YYYY-MM-DD) and one row per run.
 check exits with an error when something must be fixed.
 """
+
 import argparse
 import csv
-import re
 import statistics
 import sys
 from datetime import date, timedelta
 from pathlib import Path
 
 HEADER = ["pipeline", "signal", "condition", "severity", "owner", "channel", "runbook", "respond_within", "tested_on"]
-SIGNALS = {"failure", "missed", "late", "volume", "quality", "reconciliation", "rejected", "schema", "duration", "cost", "lag"}
+SIGNALS = {
+    "failure",
+    "missed",
+    "late",
+    "volume",
+    "quality",
+    "reconciliation",
+    "rejected",
+    "schema",
+    "duration",
+    "cost",
+    "lag",
+}
 SEVERITIES = {"urgent", "ticket", "digest"}
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -49,7 +61,9 @@ def check(rows, pipelines, today, max_age):
         if row["severity"] not in SEVERITIES:
             errors.append(f"{label}: severity must be urgent, ticket or digest")
         if row["severity"] == "urgent":
-            errors += [f"{label}: an urgent alert needs {name}" for name in ("runbook", "respond_within") if not row[name]]
+            errors += [
+                f"{label}: an urgent alert needs {name}" for name in ("runbook", "respond_within") if not row[name]
+            ]
         if "://" in row["channel"]:
             errors.append(f"{label}: channel holds a link, which may be a secret webhook. Write the channel's name")
         if "@" in row["owner"]:
@@ -110,7 +124,9 @@ def threshold(args):
     for day, value in recent:
         groups.setdefault(DAYS[day.weekday()] if args.by_weekday else "All days", []).append((day, value))
     print(f"{len(recent)} runs from {recent[0][0]} to {recent[-1][0]}\n")
-    print("| Group | Runs | Usual | Alert below | Alert above | Past runs outside |\n| --- | --- | --- | --- | --- | --- |")
+    print(
+        "| Group | Runs | Usual | Alert below | Alert above | Past runs outside |\n| --- | --- | --- | --- | --- | --- |"
+    )
     outside, short = [], []
     for name in sorted(groups, key=lambda n: DAYS.index(n) if n in DAYS else 0):
         runs = groups[name]
@@ -130,7 +146,9 @@ def threshold(args):
     if half >= 8:
         before, after = (statistics.median(v for _, v in part) for part in (recent[:half], recent[half:]))
         if before and abs(after / before - 1) > 0.2:
-            print(f"\nThe usual level moved {after / before - 1:+.0%} within this period. Use fewer --days, or recalculate often.")
+            print(
+                f"\nThe usual level moved {after / before - 1:+.0%} within this period. Use fewer --days, or recalculate often."
+            )
 
 
 def main():
@@ -152,7 +170,10 @@ def main():
         return threshold(args)
     rows = read(args.file, HEADER)
     errors, notes = check(rows, [p.strip() for p in args.pipelines.split(",") if p.strip()], args.today, args.max_age)
-    print(f"{len(rows)} alerts: " + ", ".join(f"{sum(r['severity'] == s for r in rows)} {s}" for s in ("urgent", "ticket", "digest")))
+    print(
+        f"{len(rows)} alerts: "
+        + ", ".join(f"{sum(r['severity'] == s for r in rows)} {s}" for s in ("urgent", "ticket", "digest"))
+    )
     if notes:
         print("Consider:\n" + "\n".join(f"- {note}" for note in notes))
     if errors:

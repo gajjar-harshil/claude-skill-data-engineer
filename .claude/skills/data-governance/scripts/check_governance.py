@@ -5,6 +5,7 @@
 
 It compares names and required fields only. It doesn't read data or decide legal compliance.
 """
+
 import argparse
 import csv
 import re
@@ -12,13 +13,29 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-HEADER = ["column", "classification", "purpose", "protection", "who_can_read", "retention", "deletion", "owner_role", "status"]
+HEADER = [
+    "column",
+    "classification",
+    "purpose",
+    "protection",
+    "who_can_read",
+    "retention",
+    "deletion",
+    "owner_role",
+    "status",
+]
 CLASSES = ["public", "internal", "confidential", "personal", "restricted"]
 PROTECTION = {"none", "mask", "tokenize", "encrypt", "aggregate", "restrict", "drop"}
-RESTRICTED = re.compile(r"ssn|passport|national_?id|aadhaar|(^|_)pan(_|$)|tax_?id|iban|card_?(no|num)|cvv|diagnos|medical|health|"
-                        r"biometric|fingerprint|religio|ethnic", re.I)
-PERSONAL = re.compile(r"e?mail|phone|mobile|(first|last|full|middle|customer|contact|user|employee)_?name|address|birth|(^|_)dob(_|$)|"
-                      r"(^|_)ip(_|$)|device_?id|latitude|longitude|gender|salary", re.I)
+RESTRICTED = re.compile(
+    r"ssn|passport|national_?id|aadhaar|(^|_)pan(_|$)|tax_?id|iban|card_?(no|num)|cvv|diagnos|medical|health|"
+    r"biometric|fingerprint|religio|ethnic",
+    re.I,
+)
+PERSONAL = re.compile(
+    r"e?mail|phone|mobile|(first|last|full|middle|customer|contact|user|employee)_?name|address|birth|(^|_)dob(_|$)|"
+    r"(^|_)ip(_|$)|device_?id|latitude|longitude|gender|salary",
+    re.I,
+)
 
 
 def check(rows, columns):
@@ -33,8 +50,14 @@ def check(rows, columns):
         if row["status"] not in ("confirmed", "assumed"):
             errors.append(f"{name}: status must be confirmed or assumed")
         likely = "restricted" if RESTRICTED.search(name) else "personal" if PERSONAL.search(name) else None
-        if likely and CLASSES.index(level) < CLASSES.index(likely) and not (row["status"] == "confirmed" and row["purpose"]):
-            errors.append(f"{name}: looks {likely} but is classed {level}. Reclassify, or confirm it and explain under purpose")
+        if (
+            likely
+            and CLASSES.index(level) < CLASSES.index(likely)
+            and not (row["status"] == "confirmed" and row["purpose"])
+        ):
+            errors.append(
+                f"{name}: looks {likely} but is classed {level}. Reclassify, or confirm it and explain under purpose"
+            )
         if row["protection"] == "drop":
             continue
         required = ["owner_role"]
@@ -50,7 +73,9 @@ def check(rows, columns):
     if columns:
         listed = {row["column"].lower() for row in rows}
         errors += [f"{name}: not in the register" for name in columns if name.lower() not in listed]
-        errors += [f"{name}: in the register but not in the data" for name in sorted(listed - {c.lower() for c in columns})]
+        errors += [
+            f"{name}: in the register but not in the data" for name in sorted(listed - {c.lower() for c in columns})
+        ]
     return errors
 
 
@@ -71,7 +96,10 @@ def main():
             rows.append({name: raw[name].strip() for name in HEADER})
     if not rows:
         sys.exit("The register has no rows.")
-    print("Columns by class: " + ", ".join(f"{k or '(blank)'} {n}" for k, n in Counter(r["classification"] for r in rows).most_common()))
+    print(
+        "Columns by class: "
+        + ", ".join(f"{k or '(blank)'} {n}" for k, n in Counter(r["classification"] for r in rows).most_common())
+    )
     errors = check(rows, [c.strip() for c in args.columns.split(",") if c.strip()])
     if errors:
         sys.exit("Fix:\n" + "\n".join(f"- {error}" for error in errors))

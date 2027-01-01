@@ -28,7 +28,7 @@ python3 "$C" contracts/orders.yml --previous old_orders.yml                     
 python3 "$C" contracts/orders.yml --export-odcs orders.odcs.yaml                  # Open Data Contract Standard
 ```
 
-If that path isn't filled in, look under `.claude/skills/data-contract/` in the project or your home folder. Get the last version from git. For a table without a contract, compare the columns in use now with the new ones: `compare_schema.py --old "id:int" --new "id:bigint,note:text"`, in the same folder. Use the export for catalogues and other companies, and keep the short file as the one you edit.
+If that path isn't filled in, look under `.claude/skills/data-contract/` in the project, your home folder or the plugin's folder. Get the last version from git. For a table without a contract, compare the columns in use now with the new ones: `compare_schema.py --old "id:int" --new "id:bigint,note:text"`, in the same folder. Use the export for catalogues and other companies, and keep the short file as the one you edit.
 
 ## Change it
 | Change | Breaking? | Version |

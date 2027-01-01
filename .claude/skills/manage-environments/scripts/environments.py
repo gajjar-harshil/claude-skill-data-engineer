@@ -8,6 +8,7 @@
 Reads .claude/environments.json (lowest environment first) and .claude/data-guard.json.
 Releases are logged in knowledge/releases.csv. It connects to nothing and deploys nothing.
 """
+
 import argparse
 import csv
 import json
@@ -52,7 +53,7 @@ def check(envs):
     production = [env for env in envs if env["production"] is True]
     if not production:
         errors.append("no environment is marked as production")
-    elif production != envs[-len(production):]:
+    elif production != envs[-len(production) :]:
         errors.append("production must come last in the list")
     live = {low(env["source"]) for env in production}
     targets = {low(env["database"]) for env in envs}
@@ -66,9 +67,13 @@ def check(envs):
                 errors.append(f"{env['name']}: production must need approval")
             continue
         if env["data"] == "real":
-            notes.append(f"{env['name']} holds real data. This needs an approved reason and production-level access rules")
+            notes.append(
+                f"{env['name']} holds real data. This needs an approved reason and production-level access rules"
+            )
         if low(env["source"]) in live:
-            notes.append(f"{env['name']} reads the live source {env['source']}. Confirm that it is read-only and approved")
+            notes.append(
+                f"{env['name']} reads the live source {env['source']}. Confirm that it is read-only and approved"
+            )
     try:
         guard = json.loads(Path(".claude/data-guard.json").read_text())
     except (OSError, ValueError):
@@ -103,8 +108,11 @@ def can_deploy(envs, name, version):
     place = names.index(low(name))
     errors = []
     for env in envs[:place]:
-        results = [row["result"] for row in releases()
-                   if low(row["environment"]) == low(env["name"]) and row["version"] == version]
+        results = [
+            row["result"]
+            for row in releases()
+            if low(row["environment"]) == low(env["name"]) and row["version"] == version
+        ]
         if not results:
             errors.append(f"{version} was never released to {env['name']}")
         elif results[-1] != "passed":
@@ -151,8 +159,16 @@ def main():
         writer = csv.writer(handle)
         if new:
             writer.writerow(HEADER)
-        writer.writerow([datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), env["name"], args.version,
-                         args.result, args.by, " ".join(args.note.split())])
+        writer.writerow(
+            [
+                datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                env["name"],
+                args.version,
+                args.result,
+                args.by,
+                " ".join(args.note.split()),
+            ]
+        )
     print(f"Recorded: {args.version} {args.result} in {env['name']}.")
     for error in errors:
         print(f"Out of order: {error}.")

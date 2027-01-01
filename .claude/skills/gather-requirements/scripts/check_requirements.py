@@ -6,6 +6,7 @@
 Exits with an error when a needed answer is open, empty, or only assumed
 although it is marked as critical with "!".
 """
+
 import argparse
 import re
 import sys
@@ -34,8 +35,14 @@ def read(path):
         if needed.rstrip("!") not in STAGES or status.lower() not in STATUSES:
             problems.append(f"{name}: unknown stage '{needed}' or status '{status}'")
             continue
-        rows[name] = {"question": question, "stage": needed.rstrip("!"), "critical": needed.endswith("!"),
-                      "answer": answer, "status": status.lower(), "source": source}
+        rows[name] = {
+            "question": question,
+            "stage": needed.rstrip("!"),
+            "critical": needed.endswith("!"),
+            "answer": answer,
+            "status": status.lower(),
+            "source": source,
+        }
     return rows, problems
 
 
@@ -51,7 +58,7 @@ def main():
                 problems.append(f"{name}: removed. Put it back and mark it n/a with a reason: {standard['question']}")
         elif (rows[name]["stage"], rows[name]["critical"]) != (standard["stage"], standard["critical"]):
             problems.append(f"{name}: 'Needed by' was changed from the template")
-    reached = STAGES[:STAGES.index(args.stage) + 1]
+    reached = STAGES[: STAGES.index(args.stage) + 1]
     needed = {name: row for name, row in rows.items() if row["stage"] in reached}
     blocking = []
     for name, row in needed.items():

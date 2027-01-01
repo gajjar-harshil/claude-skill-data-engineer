@@ -7,7 +7,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/estimate_volume.py" --rows-per-day 2000000 
   --history-days 1095 --growth 30 --peak 4 --runs-per-day 24 --window-minutes 20 --rate-mb 25
 ```
 
-If that path isn't filled in, look under `.claude/skills/data-engineer/scripts/` in the project or your home folder.
+If that path isn't filled in, look under `.claude/skills/data-engineer/scripts/` in the project, your home folder or the plugin's folder.
 
 - `--row-bytes`: uncompressed average from a sample: bytes divided by rows
 - `--peak`: the busiest day compared with a normal one, such as month end or a sale

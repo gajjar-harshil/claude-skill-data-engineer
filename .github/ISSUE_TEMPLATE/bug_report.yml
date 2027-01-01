@@ -1,0 +1,48 @@
+name: Bug report
+description: Something went wrong or gave a wrong result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove credentials, company names and real data before you submit. This issue is public.
+  - type: textarea
+    id: request
+    attributes:
+      label: What did you ask Claude, or which script did you run?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include the error message, if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install the toolkit?
+      options:
+        - Plugin
+        - install.py into a project
+        - install.py --global
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Toolkit, Claude Code, Python and operating system
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Data platform
+      description: For example Snowflake with dbt, or Postgres

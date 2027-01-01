@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """PostToolUse hook: report syntax errors in a file straight after Claude edits it."""
+
 import json
 import re
 import shutil
@@ -19,9 +20,21 @@ def problem_in(path):
             return f"Python syntax error: {error}"
         if shutil.which("ruff"):
             result = subprocess.run(
-                ["ruff", "check", "--quiet", "--no-cache", "--output-format", "concise",
-                 "--select", "E9,F63,F7,F82", str(path)],
-                capture_output=True, text=True, timeout=20)
+                [
+                    "ruff",
+                    "check",
+                    "--quiet",
+                    "--no-cache",
+                    "--output-format",
+                    "concise",
+                    "--select",
+                    "E9,F63,F7,F82",
+                    str(path),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=20,
+            )
             if result.returncode == 1:
                 return result.stdout.strip()[:2000]
     elif path.suffix == ".json" and ".vscode" not in path.parts and not path.name.startswith("tsconfig"):

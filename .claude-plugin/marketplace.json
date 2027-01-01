@@ -1,0 +1,14 @@
+{
+  "name": "data-toolkit",
+  "description": "Skills, agents and safety hooks for data work: pipelines, data marts, analysis, dashboards, experiments and models.",
+  "owner": {
+    "name": "gajjar-harshil"
+  },
+  "plugins": [
+    {
+      "name": "data-toolkit",
+      "source": "./",
+      "description": "Skills, agents and safety hooks for data work: pipelines, data marts, analysis, dashboards, experiments and models."
+    }
+  ]
+}

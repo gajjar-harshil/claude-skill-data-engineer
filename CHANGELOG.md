@@ -1,16 +1,26 @@
 # Changelog
 
-Changes to this toolkit, newest first. Add a line under "Unreleased" with every change. When it is installed anywhere, give those lines a version: major if something installed projects rely on stops working, minor for additions, patch for fixes.
+All notable changes to this toolkit, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Add a line under "Unreleased" with every change.
 
 ## Unreleased
-**For everyone who works with data**
-- `analyze-data`, `build-dashboard`, `run-experiment` and `build-model`, with scripts for experiment sizes and results and for judging a model against a baseline
-- Agent `analysis-reviewer`, an independent check of conclusions and models
-- README start points by role; `magicrun` covers analysis, experiments and models
 
-- README rewritten for GitHub, with every skill and agent listed, a banner image, and a `.gitignore`
+## 1.1.0 - 2027-01-01
+### Added
+- Skills `analyze-data`, `build-dashboard`, `run-experiment` and `build-model`, with scripts for experiment sizes and results and for judging a model against a baseline
+- Agent `analysis-reviewer`, an independent check of conclusions and models
+- Claude Code plugin and marketplace manifests in `.claude-plugin/`, sharing the same skills, agents and hooks as `install.py`
+- Automated checks on GitHub, issue and pull request templates, a contributing guide, a security policy and a code of conduct
+
+### Changed
+- `magicrun` covers analysis, experiments and models
+- README rewritten for GitHub, with start points by role, every skill and agent, and a banner image
+- Code formatted and checked with Ruff; tests split into one file per area
+
+### Fixed
+- `deploy` finds the environment script in every kind of install, and other script paths mention the plugin's folder
 
 ## 1.0.0 - 2027-01-01
+### Added
 First complete version, built up in this order.
 
 **Foundation**

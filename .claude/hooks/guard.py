@@ -10,20 +10,26 @@ Per-project settings are read from .claude/data-guard.json:
 This is a safety net, not a security boundary. It cannot see SQL that a Python
 script or a remote job builds at run time. Use database roles for real protection.
 """
+
 import json
 import os
 import re
 import sys
 from pathlib import Path
 
-I = re.I | re.S
+FLAGS = re.I | re.S
 
 SQL_RUNNER = re.compile(
     r"\b(psql|snow|snowsql|bq|mysql|mariadb|sqlcmd|databricks|duckdb|sqlite3|trino|presto|beeline|hive|"
-    r"spark-sql|clickhouse(-client)?|athena|redshift-data|dbt|python[\d.]*|bash|sh|xargs)\b", re.I)
+    r"spark-sql|clickhouse(-client)?|athena|redshift-data|dbt|python[\d.]*|bash|sh|xargs)\b",
+    re.I,
+)
 
 SQL_RULES = [
-    (r"\bdrop\s+(table|schema|database|view|materialized\s+view|dynamic\s+table|column|stage|task|stream|pipe)\b", "DROP"),
+    (
+        r"\bdrop\s+(table|schema|database|view|materialized\s+view|dynamic\s+table|column|stage|task|stream|pipe)\b",
+        "DROP",
+    ),
     (r"\btruncate\s+(table\s+)?[a-z_\"`\[]", "TRUNCATE"),
     (r"\bdelete\s+from\b", "DELETE"),
     (r"\bupdate\s+[\w.\"`\[\]]+\s+(as\s+\w+\s+)?set\b", "UPDATE"),
@@ -53,29 +59,42 @@ SECRET_PATH = re.compile(
     r"\.dbt/profiles\.yml|\.aws/credentials|\.pgpass\b|\.snowsql/config|\.snowflake/(connections|config)\.toml|"
     r"\.databrickscfg|application_default_credentials\.json|service[-_]?account[\w-]*\.json|"
     r"\.(p8|pem|pfx|p12)(?=$|[\s'\");|&])|\bid_(rsa|ed25519)(?!\.pub)|"
-    r"(^|[\s/'\"=])\.env(\.(?!example|sample|template)\w+)?(?=$|[\s'\");|&])", re.I)
+    r"(^|[\s/'\"=])\.env(\.(?!example|sample|template)\w+)?(?=$|[\s'\");|&])",
+    re.I,
+)
 VIEWER = re.compile(
-    r"\b(cat|bat|less|more|head|tail|grep|rg|sed|awk|cut|strings|xxd|od|base64|jq|yq|cp|scp|curl|echo|tee|source)\b")
+    r"\b(cat|bat|less|more|head|tail|grep|rg|sed|awk|cut|strings|xxd|od|base64|jq|yq|cp|scp|curl|echo|tee|source)\b"
+)
 
 KEY_TEXT = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----\s*[A-Za-z0-9+/=]{20}|\bAKIA[0-9A-Z]{16}\b|"
-    r"hooks\.slack\.com/services/T\w+/B\w+/\w+|\bgh[pousr]_[A-Za-z0-9]{36}\b|\bdapi[0-9a-f]{32}\b")
+    r"hooks\.slack\.com/services/T\w+/B\w+/\w+|\bgh[pousr]_[A-Za-z0-9]{36}\b|\bdapi[0-9a-f]{32}\b"
+)
 MAYBE_KEY = re.compile(
-    r"\b\w*(password|passwd|passphrase|secret|api_?key|access_?token)\w*[\"']?\s*[:=]\s*[\"'][^\"'{}$<>\s]{8,}[\"']", re.I)
+    r"\b\w*(password|passwd|passphrase|secret|api_?key|access_?token)\w*[\"']?\s*[:=]\s*[\"'][^\"'{}$<>\s]{8,}[\"']",
+    re.I,
+)
 
 WRITE_TO = (
     r"\b(insert\s+(into|overwrite)(\s+table)?|update|delete\s+from|merge\s+into|copy\s+into|truncate(\s+table)?|"
     r"(create(\s+or\s+replace)?|alter|drop|undrop)(\s+(transient|temporary|temp|external|dynamic|materialized))*"
     r"\s+(table|view|schema|database|stage|task|stream|pipe))"
-    r"(\s+if\s+(not\s+)?exists)?\s+[\"`\[]?{name}(?![\w$])")
+    r"(\s+if\s+(not\s+)?exists)?\s+[\"`\[]?{name}(?![\w$])"
+)
 
 
 def decide(decision, reason):
-    print(json.dumps({"hookSpecificOutput": {
-        "hookEventName": "PreToolUse",
-        "permissionDecision": decision,
-        "permissionDecisionReason": reason,
-    }}))
+    print(
+        json.dumps(
+            {
+                "hookSpecificOutput": {
+                    "hookEventName": "PreToolUse",
+                    "permissionDecision": decision,
+                    "permissionDecisionReason": reason,
+                }
+            }
+        )
+    )
     sys.exit(0)
 
 
@@ -122,9 +141,9 @@ def strip_comments(sql):
 
 def check_sql(sql, read_only, production):
     for name in read_only:
-        if re.search(WRITE_TO.replace("{name}", re.escape(name)), sql, I):
+        if re.search(WRITE_TO.replace("{name}", re.escape(name)), sql, FLAGS):
             decide("deny", f"{name} is listed as read-only in data-guard.json.")
-    hits = [label for pattern, label in SQL_RULES if re.search(pattern, sql, I)]
+    hits = [label for pattern, label in SQL_RULES if re.search(pattern, sql, FLAGS)]
     if hits:
         prod = [n for n in production if re.search(rf"(?<![\w$]){re.escape(n)}(?![\w$])", sql, re.I)]
         where = f" PRODUCTION: {', '.join(prod)}." if prod else ""
@@ -145,7 +164,9 @@ def main():
     if tool in ("Write", "Edit", "NotebookEdit"):
         text = "\n".join(data.get(k, "") or "" for k in ("content", "new_string", "new_source"))
         if KEY_TEXT.search(text):
-            decide("deny", "This would save a real-looking key in a file. Use an environment variable or secrets manager.")
+            decide(
+                "deny", "This would save a real-looking key in a file. Use an environment variable or secrets manager."
+            )
         if MAYBE_KEY.search(text):
             decide("ask", "This looks like a hardcoded credential. Allow only if it is a dummy value.")
         return
@@ -153,19 +174,24 @@ def main():
     read_only, production = load_config(root)
 
     if tool.startswith("mcp__"):
-        check_sql(strip_comments("\n".join(strings(data, re.compile(r"sql|query|statement|command", re.I)))),
-                  read_only, production)
+        check_sql(
+            strip_comments("\n".join(strings(data, re.compile(r"sql|query|statement|command", re.I)))),
+            read_only,
+            production,
+        )
         return
 
     command = data.get("command", "")
     for part in re.split(r"[|;&\n]+", command):
         if VIEWER.search(part) and SECRET_PATH.search(part):
             decide("deny", "This command would expose a credentials file.")
-    if re.search(r"\bsnow\s+dbt\s+deploy\b.*--force\b", command, I):
+    if re.search(r"\bsnow\s+dbt\s+deploy\b.*--force\b", command, FLAGS):
         decide("deny", "A forced deploy discards the deployed project's history. Deploy without --force.")
     hits = [label for pattern, label in COMMAND_RULES if re.search(pattern, command, re.I)]
     for name in production:
-        if re.search(rf"\b(dbt\s+(run|build|seed|snapshot)|deploy)\b.*(?<![\w$]){re.escape(name)}(?![\w$])", command, I):
+        if re.search(
+            rf"\b(dbt\s+(run|build|seed|snapshot)|deploy)\b.*(?<![\w$]){re.escape(name)}(?![\w$])", command, FLAGS
+        ):
             hits.append(f"production ({name})")
     if hits:
         decide("ask", f"Needs approval: {', '.join(dict.fromkeys(hits))}. Check the target environment.")

@@ -16,6 +16,7 @@ Two different systems: run the same summary on each, save both as CSV, and compa
 A name that differs between the sides is written name_in_a:name_in_b.
 compare exits 0 for PASS, 1 for FAIL and 2 for NOT CHECKED.
 """
+
 import argparse
 import csv
 import re
@@ -65,13 +66,16 @@ def decimal(text):
 
 
 def build_sql(args):
-    where = {side: " and ".join(f"({w})" for w in (args.where, extra) if w)
-             for side, extra in (("a", args.where_a), ("b", args.where_b))}
+    where = {
+        side: " and ".join(f"({w})" for w in (args.where, extra) if w)
+        for side, extra in (("a", args.where_a), ("b", args.where_b))
+    }
 
     def source(side, columns, distinct=False):
         picked = ", ".join(columns)
-        return (f"select {'distinct ' if distinct else ''}{picked} from {getattr(args, side)}"
-                + (f" where {where[side]}" if where[side] else ""))
+        return f"select {'distinct ' if distinct else ''}{picked} from {getattr(args, side)}" + (
+            f" where {where[side]}" if where[side] else ""
+        )
 
     if args.step == "totals":
         parts = []
@@ -79,13 +83,17 @@ def build_sql(args):
             columns = [f"{pair[index]} as {pair[0]}" for pair in args.slice]
             for other in "ab":
                 columns.append(f"{'count(*)' if other == side else '0'} as rows_{other}")
-                columns += [f"{f'coalesce(sum({pair[index]}), 0)' if other == side else '0'} as {pair[0]}_{other}"
-                            for pair in args.sum]
+                columns += [
+                    f"{f'coalesce(sum({pair[index]}), 0)' if other == side else '0'} as {pair[0]}_{other}"
+                    for pair in args.sum
+                ]
             group = f" group by {', '.join(pair[index] for pair in args.slice)}" if args.slice else ""
             parts.append(source(side, columns) + group)
         slices = [pair[0] for pair in args.slice]
         measures = ["rows"] + [pair[0] for pair in args.sum]
-        shown = slices + [f"sum({m}_a) as {m}_a, sum({m}_b) as {m}_b, sum({m}_a) - sum({m}_b) as {m}_diff" for m in measures]
+        shown = slices + [
+            f"sum({m}_a) as {m}_a, sum({m}_b) as {m}_b, sum({m}_a) - sum({m}_b) as {m}_diff" for m in measures
+        ]
         tail = f"\ngroup by {', '.join(slices)}\norder by {', '.join(slices)}" if slices else ""
         return f"select {', '.join(shown)}\nfrom (\n  {parts[0]}\n  union all\n  {parts[1]}\n) both_sides{tail}"
 
@@ -96,21 +104,31 @@ def build_sql(args):
 
     def missing(side, other, columns):
         match = " and ".join(f"o.{key} = s.{key}" for key in keys)
-        return (f"select {columns} from ({keyed(side)}) s\n"
-                f"where not exists (select 1 from ({keyed(other)}) o where {match})")
+        return (
+            f"select {columns} from ({keyed(side)}) s\n"
+            f"where not exists (select 1 from ({keyed(other)}) o where {match})"
+        )
 
     if args.step == "keys":
-        parts = [missing("a", "b", "'keys only in a' as finding, count(*) as total"),
-                 missing("b", "a", "'keys only in b' as finding, count(*) as total")]
+        parts = [
+            missing("a", "b", "'keys only in a' as finding, count(*) as total"),
+            missing("b", "a", "'keys only in b' as finding, count(*) as total"),
+        ]
         for side in "ab":
-            parts.append(f"select 'repeated keys in {side}' as finding, count(*) as total from (select {', '.join(keys)} "
-                         f"from ({keyed(side, False)}) k group by {', '.join(keys)} having count(*) > 1) d")
-            parts.append(f"select 'rows with an empty key in {side}' as finding, count(*) as total from ({keyed(side, False)}) k "
-                         f"where {' or '.join(f'{key} is null' for key in keys)}")
+            parts.append(
+                f"select 'repeated keys in {side}' as finding, count(*) as total from (select {', '.join(keys)} "
+                f"from ({keyed(side, False)}) k group by {', '.join(keys)} having count(*) > 1) d"
+            )
+            parts.append(
+                f"select 'rows with an empty key in {side}' as finding, count(*) as total from ({keyed(side, False)}) k "
+                f"where {' or '.join(f'{key} is null' for key in keys)}"
+            )
         return "\nunion all\n".join(parts)
     if args.step == "rows":
-        return "\nunion all\n".join(missing(side, other, f"'only in {side}' as finding, " + ", ".join(f"s.{k}" for k in keys))
-                                    for side, other in ("ab", "ba"))
+        return "\nunion all\n".join(
+            missing(side, other, f"'only in {side}' as finding, " + ", ".join(f"s.{k}" for k in keys))
+            for side, other in ("ab", "ba")
+        )
 
     limits = tolerances(args.tolerance)
     unknown = set(limits) - {pair[0] for pair in args.compare}
@@ -123,12 +141,20 @@ def build_sql(args):
         if name in limits:
             limit, percent = limits[name]
             differs = f"abs({a} - {b}) > " + (f"abs({b}) * {limit} / 100.0" if percent else str(limit))
-        checks.append(f"sum(case when {differs} or ({a} is null and {b} is not null) or ({a} is not null and {b} is null) "
-                      f"then 1 else 0 end) as {name}_differs")
-    sides = [source(side, [f"{pair[index]} as {pair[0]}" for pair in args.key + args.compare])
-             for index, side in enumerate("ab")]
-    return (f"select count(*) as rows_matched,\n  " + ",\n  ".join(checks) + f"\nfrom ({sides[0]}) a\njoin ({sides[1]}) b on "
-            + " and ".join(f"a.{key} = b.{key}" for key in keys))
+        checks.append(
+            f"sum(case when {differs} or ({a} is null and {b} is not null) or ({a} is not null and {b} is null) "
+            f"then 1 else 0 end) as {name}_differs"
+        )
+    sides = [
+        source(side, [f"{pair[index]} as {pair[0]}" for pair in args.key + args.compare])
+        for index, side in enumerate("ab")
+    ]
+    return (
+        "select count(*) as rows_matched,\n  "
+        + ",\n  ".join(checks)
+        + f"\nfrom ({sides[0]}) a\njoin ({sides[1]}) b on "
+        + " and ".join(f"a.{key} = b.{key}" for key in keys)
+    )
 
 
 def load(path, keys, index):
@@ -160,7 +186,9 @@ def compare(args):
     lacking = [f"{c} (only in a)" for c, other in measures if other not in columns_b]
     lacking += [f"{c} (only in b)" for c in columns_b if c not in expected]
     if lacking:
-        sys.exit(f"Columns don't line up: {', '.join(lacking)}. Use --rename a:b, or select the same columns on both sides.")
+        sys.exit(
+            f"Columns don't line up: {', '.join(lacking)}. Use --rename a:b, or select the same columns on both sides."
+        )
     unknown = set(limits) - {name for name, _ in measures}
     if unknown:
         sys.exit(f"Tolerance for an unknown column: {', '.join(sorted(unknown))}")
@@ -179,7 +207,9 @@ def compare(args):
                     gaps.append((abs(x - y), key, f"{left} against {right}"))
             elif left != right:
                 # Text values may be personal, so they are not printed.
-                gaps.append((Decimal("Infinity"), key, "one side is empty" if not left or not right else "text differs"))
+                gaps.append(
+                    (Decimal("Infinity"), key, "one side is empty" if not left or not right else "text differs")
+                )
         different |= {gap[1] for gap in gaps}
         numbers = [[decimal(row[column]) for row in side.values()] for side, column in ((a, name), (b, other))]
         if all(n is not None for side in numbers for n in side):
@@ -188,12 +218,12 @@ def compare(args):
             lines.append(f"{name}: total {total_a} against {total_b}, difference {total_a - total_b}{note}")
         if gaps:
             lines.append(f"{name}: {len(gaps)} of {len(both)} matching keys differ")
-            lines += [f"  {' / '.join(key)}: {text}" for _, key, text in sorted(gaps, key=lambda g: -g[0])[:args.show]]
+            lines += [f"  {' / '.join(key)}: {text}" for _, key, text in sorted(gaps, key=lambda g: -g[0])[: args.show]]
 
     print(f"Rows: {len(a)} in a, {len(b)} in b, {len(both)} keys on both sides")
     for side, keys in (("a", only_a), ("b", only_b)):
         if keys:
-            print(f"Only in {side}: {len(keys)}, such as {', '.join(' / '.join(k) for k in keys[:args.show])}")
+            print(f"Only in {side}: {len(keys)}, such as {', '.join(' / '.join(k) for k in keys[: args.show])}")
     print("\n".join(lines))
     if not a and not b:
         verdict, code = "NOT CHECKED", 2
@@ -210,8 +240,18 @@ def compare(args):
             writer = csv.writer(handle)
             if new:
                 writer.writerow(LOG)
-            writer.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), args.name, len(a), len(b),
-                             len(only_a), len(only_b), len(different), verdict])
+            writer.writerow(
+                [
+                    datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    args.name,
+                    len(a),
+                    len(b),
+                    len(only_a),
+                    len(only_b),
+                    len(different),
+                    verdict,
+                ]
+            )
     print(f"Verdict: {verdict}")
     sys.exit(code)
 
@@ -228,13 +268,17 @@ def main():
     sql.add_argument("--where", help="filter for both sides")
     sql.add_argument("--where-a", help="extra filter for side a")
     sql.add_argument("--where-b", help="extra filter for side b")
-    sql.add_argument("--tolerance", action="append", default=[], metavar="COL=LIMIT", help="such as amount=0.01 or amount=0.5%%")
+    sql.add_argument(
+        "--tolerance", action="append", default=[], metavar="COL=LIMIT", help="such as amount=0.01 or amount=0.5%%"
+    )
     files = modes.add_parser("compare", help="compare two CSV files")
     files.add_argument("a", type=Path)
     files.add_argument("b", type=Path)
     files.add_argument("--key", type=pairs, required=True, metavar="COL,COL")
     files.add_argument("--rename", type=pairs, default=[], metavar="A:B,A:B")
-    files.add_argument("--tolerance", action="append", default=[], metavar="COL=LIMIT", help="such as amount=0.01 or amount=0.5%%")
+    files.add_argument(
+        "--tolerance", action="append", default=[], metavar="COL=LIMIT", help="such as amount=0.01 or amount=0.5%%"
+    )
     files.add_argument("--show", type=int, default=5, help="most keys to print per finding")
     files.add_argument("--log", type=Path, help="CSV file to add the result to")
     files.add_argument("--name", default="", help="name of this check in the log")

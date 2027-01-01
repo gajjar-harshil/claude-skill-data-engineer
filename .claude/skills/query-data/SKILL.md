@@ -11,7 +11,7 @@ Use the bundled script. It refuses anything that isn't a single read-only statem
 python3 "${CLAUDE_SKILL_DIR}/scripts/run_query.py" --engine dbt --connection dev "select count(*) from {{ ref('orders') }}"
 ```
 
-If that path isn't filled in, the script is at `.claude/skills/query-data/scripts/run_query.py` in the project or your home folder.
+If that path isn't filled in, the script is at `.claude/skills/query-data/scripts/run_query.py` in the project, your home folder or the plugin's folder.
 
 - `--engine`: `psql`, `snow`, `bq`, `dbt` or `duckdb`. For another warehouse, use `dbt` if the project has it, or that platform's own client with the same limits.
 - `--connection`: a connection, service, project, target or file name. Never a URL containing a password.

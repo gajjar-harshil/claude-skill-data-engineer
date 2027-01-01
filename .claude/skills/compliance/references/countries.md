@@ -18,6 +18,8 @@ Use two-letter country codes (`GB` for the United Kingdom) and `unknown` where n
 python3 "${CLAUDE_SKILL_DIR}/scripts/compliance.py" country JP brazil
 ```
 
+If that path isn't filled in, use the `compliance` skill's own folder.
+
 It combines open data from CNIL, the French authority, with an independent register run by a consultancy. Entries marked `NOT CONFIRMED BY BOTH SOURCES` differ between them or appear in one only, often because a law is new. It is a starting point: it doesn't give deadlines, consent rules or location rules, and lists no sector rules.
 
 **Detailed entries** exist for the following:
