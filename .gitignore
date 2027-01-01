@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.bak
+*.bak[0-9]*
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.DS_Store
+.claude/settings.local.json

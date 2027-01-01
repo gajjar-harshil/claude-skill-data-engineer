@@ -1,0 +1,26 @@
+dataset: example_orders
+version: 1.0.0
+status: draft              # draft, active or retired
+description: One sentence on what the data represents.
+owner: producing team or role
+consumers:
+  - role or system, and what it uses the data for
+grain: one row per order
+key: [order_id]
+columns:
+  - name: order_id
+    type: bigint
+    required: true
+    description: Identifier given by the shop system
+    classification: internal
+  - name: status
+    type: varchar
+    required: true
+    description: Current state of the order
+    classification: internal
+    allowed: [open, shipped, cancelled]
+freshness_hours: 24
+quality:
+  - order_id is unique
+change_notice_days: 30
+contact: shared channel or mailbox of the owning team

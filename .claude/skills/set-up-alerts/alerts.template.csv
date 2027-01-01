@@ -1,0 +1,8 @@
+pipeline,signal,condition,severity,owner,channel,runbook,respond_within,tested_on
+orders_daily,failure,Any task failed after its retries,urgent,data on-call,data-urgent,docs/runbooks/orders_daily.md,30 min,
+orders_daily,missed,No run has started by 02:15 UTC,urgent,data on-call,data-urgent,docs/runbooks/orders_daily.md,30 min,
+orders_daily,late,Yesterday is not published by 06:00 UTC,urgent,data on-call,data-urgent,docs/runbooks/orders_daily.md,30 min,
+orders_daily,volume,Rows outside the usual range for the weekday,ticket,pipeline owner,data-alerts,,1 working day,
+orders_daily,quality,An error rule failed and publishing stopped,urgent,data on-call,data-urgent,docs/runbooks/orders_daily.md,30 min,
+orders_daily,reconciliation,Total differs from the source beyond the agreed tolerance,ticket,pipeline owner,data-alerts,,1 working day,
+orders_daily,cost,Daily cost above twice the 30-day median,digest,platform owner,data-digest,,1 week,

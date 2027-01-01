@@ -1,0 +1,633 @@
+{
+ "facts": {
+  "personal_data": "Does the data relate to identifiable people, including IDs, devices or pseudonyms?",
+  "india_link": "Is personal data processed in India, or used to offer goods or services to people in India?",
+  "eu_link": "Is the organisation in the EU/EEA, or does it offer goods or services to people there, or monitor them?",
+  "uk_link": "The same question for the United Kingdom?",
+  "california_business": "Does a for-profit business handle data of California residents and meet the law's current size thresholds, or serve one that does?",
+  "us_health_entity": "Is the organisation a US health provider, plan or clearinghouse, or a business associate handling data for one?",
+  "card_data": "Are payment card numbers stored, processed or transmitted, or could this system affect their security?",
+  "india_payment_data": "Does it hold payment system data for an Indian payment system operator or a bank or vendor working for one?",
+  "rbi_regulated": "Is the organisation regulated by the Reserve Bank of India, or a provider to one that is?",
+  "sebi_regulated": "Is it regulated by SEBI, or a provider to one that is?",
+  "irdai_regulated": "Is it regulated by IRDAI, or a provider to one that is?",
+  "abdm_participant": "Does it take part in India's Ayushman Bharat Digital Mission?",
+  "india_operations": "Does it run IT systems or services covered by CERT-In directions in India?",
+  "large_bank": "Is it a bank that its supervisor holds to BCBS 239?",
+  "us_federal": "Is it a US federal agency, or a contractor bound to federal cryptography rules?",
+  "cloud_processor": "Does it process personal data in a public cloud on behalf of customers who expect ISO/IEC 27018?",
+  "iso27001_committed": "Has the organisation committed to ISO/IEC 27001, by certificate, contract or policy?",
+  "iso27701_committed": "Has it committed to ISO/IEC 27701?",
+  "soc2_committed": "Has it committed to a SOC 2 report?",
+  "other_country_law": "Worked out from the countries: does a country outside India, the EU/EEA, the UK and the US have a privacy law?"
+ },
+ "frameworks": {
+  "dpdp": {
+   "name": "India DPDP Act 2023 and Rules 2025",
+   "kind": "law",
+   "needs": [
+    "personal_data",
+    "india_link"
+   ],
+   "status": "phased",
+   "verified": "secondary",
+   "checked": "2027-01-01",
+   "note": "Main duties reported to apply from 2027-05-13; consent manager rules from 2026-11-13. A shorter period for Significant Data Fiduciaries was proposed in 2026 and not found notified as of October 2026. Check the Gazette.",
+   "source": "https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/"
+  },
+  "gdpr": {
+   "name": "EU GDPR",
+   "kind": "law",
+   "needs": [
+    "personal_data",
+    "eu_link"
+   ],
+   "status": "in force",
+   "verified": "secondary",
+   "checked": "2027-01-01",
+   "note": "Amendments (Digital Omnibus, COM(2025) 837) were still a proposal in late 2026. Keep to the current text, including 72-hour breach notice.",
+   "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  },
+  "uk-gdpr": {
+   "name": "UK GDPR and Data Protection Act",
+   "kind": "law",
+   "needs": [
+    "personal_data",
+    "uk_link"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "UK law has diverged from the EU since 2025. Check ICO guidance.",
+   "source": "https://ico.org.uk/"
+  },
+  "ccpa": {
+   "name": "California CCPA/CPRA",
+   "kind": "law",
+   "needs": [
+    "personal_data",
+    "california_business"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "Thresholds and regulations change. Check the current figures.",
+   "source": "https://cppa.ca.gov/"
+  },
+  "hipaa": {
+   "name": "US HIPAA Privacy and Security Rules",
+   "kind": "law",
+   "needs": [
+    "us_health_entity"
+   ],
+   "status": "in force",
+   "verified": "secondary",
+   "checked": "2027-01-01",
+   "note": "The 2025 Security Rule overhaul was still a proposal in late 2026. Plan for stronger encryption duties.",
+   "source": "https://www.hhs.gov/hipaa/"
+  },
+  "rbi-payments": {
+   "name": "RBI Storage of Payment System Data (2018)",
+   "kind": "regulation",
+   "needs": [
+    "india_payment_data"
+   ],
+   "status": "in force",
+   "verified": "regulator FAQ",
+   "checked": "2027-01-01",
+   "note": "Stored only in India. If processed abroad, delete there within one business day or 24 hours, whichever is earlier. A copy of the domestic part of a cross-border transaction may also be kept abroad.",
+   "source": "https://www.rbi.org.in/scripts/faqview.aspx?id=130"
+  },
+  "rbi-data-governance": {
+   "name": "RBI Guidance on Regulatory Expectations for Data Governance (2026)",
+   "kind": "regulation",
+   "needs": [
+    "rbi_regulated"
+   ],
+   "status": "draft",
+   "verified": "secondary",
+   "checked": "2027-01-01",
+   "note": "Draft with comments open until 2026-08-17. No final version found. Treat as direction, not duty.",
+   "source": "https://www.rbi.org.in/"
+  },
+  "cert-in": {
+   "name": "CERT-In directions on incidents and logs",
+   "kind": "regulation",
+   "needs": [
+    "india_operations"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "Incident reports reported as due within 6 hours. Confirm the log retention and location rules.",
+   "source": "https://www.cert-in.org.in/"
+  },
+  "sebi-cloud": {
+   "name": "SEBI cloud and cyber security frameworks",
+   "kind": "regulation",
+   "needs": [
+    "sebi_regulated"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "Confirm the current circulars and localisation terms.",
+   "source": "https://www.sebi.gov.in/"
+  },
+  "irdai": {
+   "name": "IRDAI information security and records rules",
+   "kind": "regulation",
+   "needs": [
+    "irdai_regulated"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "Confirm current guidelines and record location terms.",
+   "source": "https://irdai.gov.in/"
+  },
+  "abdm": {
+   "name": "ABDM health data management policy",
+   "kind": "scheme rules",
+   "needs": [
+    "abdm_participant"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "Confirm the current policy and consent flow.",
+   "source": "https://abdm.gov.in/"
+  },
+  "pci-dss": {
+   "name": "PCI DSS v4.0.1",
+   "kind": "contract",
+   "needs": [
+    "card_data"
+   ],
+   "status": "in force",
+   "verified": "council FAQ",
+   "checked": "2027-01-01",
+   "note": "Confirm that no newer version applies.",
+   "source": "https://www.pcisecuritystandards.org/document_library/"
+  },
+  "bcbs239": {
+   "name": "BCBS 239 risk data principles",
+   "kind": "supervision",
+   "needs": [
+    "large_bank"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "Applied through the national supervisor.",
+   "source": "https://www.bis.org/publ/bcbs239.htm"
+  },
+  "fips-140-3": {
+   "name": "FIPS 140-3 validated cryptography",
+   "kind": "regulation",
+   "needs": [
+    "us_federal"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "For others it is a useful buying criterion, not a duty.",
+   "source": "https://csrc.nist.gov/projects/cryptographic-module-validation-program"
+  },
+  "iso27001": {
+   "name": "ISO/IEC 27001:2022",
+   "kind": "chosen standard",
+   "needs": [
+    "iso27001_committed"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "Applies to the scope stated in the certificate.",
+   "source": "https://www.iso.org/standard/27001"
+  },
+  "iso27701": {
+   "name": "ISO/IEC 27701:2025",
+   "kind": "chosen standard",
+   "needs": [
+    "iso27701_committed"
+   ],
+   "status": "in force",
+   "verified": "secondary",
+   "checked": "2027-01-01",
+   "note": "The 2025 edition can be used without ISO/IEC 27001. Check transition terms for a 2019 certificate.",
+   "source": "https://www.iso.org/standard/27701"
+  },
+  "iso27018": {
+   "name": "ISO/IEC 27018:2025",
+   "kind": "chosen standard",
+   "needs": [
+    "personal_data",
+    "cloud_processor"
+   ],
+   "status": "in force",
+   "verified": "secondary",
+   "checked": "2027-01-01",
+   "note": "For public cloud providers acting as processors, not for every cloud user.",
+   "source": "https://www.iso.org/standard/27018"
+  },
+  "soc2": {
+   "name": "SOC 2 Type II",
+   "kind": "chosen standard",
+   "needs": [
+    "soc2_committed"
+   ],
+   "status": "in force",
+   "verified": "not checked",
+   "checked": "2027-01-01",
+   "note": "Evidence must cover the whole audit period, so collect it as you go.",
+   "source": "https://www.aicpa-cima.com/"
+  },
+  "national-privacy": {
+   "name": "National privacy laws of other countries",
+   "kind": "law",
+   "needs": [
+    "personal_data",
+    "other_country_law"
+   ],
+   "status": "in force",
+   "verified": "secondary",
+   "checked": "2027-01-01",
+   "note": "See the country list above. The controls are a common starting set. Each law must be read for its own consent, breach, transfer, location and retention rules.",
+   "source": "https://cnil.fr/en/data-protection-around-the-world"
+  }
+ },
+ "controls": {
+  "C01": {
+   "title": "Inventory and classification",
+   "do": "Classify every column and file type, including derived data and free text.",
+   "evidence": "Governance register that passes its check",
+   "months": 6,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27001",
+    "iso27701",
+    "iso27018",
+    "soc2",
+    "pci-dss",
+    "rbi-payments",
+    "rbi-data-governance",
+    "sebi-cloud",
+    "irdai",
+    "abdm",
+    "national-privacy"
+   ]
+  },
+  "C02": {
+   "title": "Purpose, legal basis and consent",
+   "do": "Record the purpose and basis for each use. Where consent is the basis, carry its status so that a withdrawal stops processing.",
+   "evidence": "Register of purposes; test that withdrawn records are excluded",
+   "months": 6,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "iso27701",
+    "abdm",
+    "national-privacy"
+   ]
+  },
+  "C03": {
+   "title": "Minimisation",
+   "do": "Load and share only the columns and rows a purpose needs.",
+   "evidence": "Mapping with unused columns left out",
+   "months": 12,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27701",
+    "national-privacy"
+   ]
+  },
+  "C04": {
+   "title": "Encryption and keys",
+   "do": "Encrypt in transit and at rest, manage keys separately from data, and rotate them.",
+   "evidence": "Infrastructure code and key settings",
+   "months": 6,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27001",
+    "iso27701",
+    "iso27018",
+    "soc2",
+    "pci-dss",
+    "fips-140-3",
+    "sebi-cloud",
+    "irdai",
+    "abdm",
+    "national-privacy"
+   ]
+  },
+  "C05": {
+   "title": "Masking and tokenisation",
+   "do": "Hide sensitive values from everyone who doesn't need them.",
+   "evidence": "Query test as a role without access",
+   "months": 6,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27001",
+    "iso27701",
+    "iso27018",
+    "soc2",
+    "pci-dss",
+    "national-privacy"
+   ]
+  },
+  "C06": {
+   "title": "Least-privilege access",
+   "do": "Grant by role, review regularly, and remove leavers promptly.",
+   "evidence": "Dated access review",
+   "months": 3,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27001",
+    "iso27701",
+    "iso27018",
+    "soc2",
+    "pci-dss",
+    "rbi-payments",
+    "sebi-cloud",
+    "irdai",
+    "abdm",
+    "national-privacy"
+   ]
+  },
+  "C07": {
+   "title": "Access and processing logs",
+   "do": "Log who read or changed sensitive data, protect the logs, and keep them as long as each rule requires.",
+   "evidence": "Log settings and a sample query",
+   "months": 6,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27001",
+    "iso27701",
+    "iso27018",
+    "soc2",
+    "pci-dss",
+    "cert-in",
+    "sebi-cloud",
+    "irdai",
+    "national-privacy"
+   ]
+  },
+  "C08": {
+   "title": "Retention and disposal",
+   "do": "Set a period and reason per dataset and layer, and enforce it with a job. Keep what the law requires even when the purpose has ended.",
+   "evidence": "Job run history and row ages",
+   "months": 3,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27001",
+    "iso27701",
+    "iso27018",
+    "pci-dss",
+    "national-privacy"
+   ]
+  },
+  "C09": {
+   "title": "Erasure and correction requests",
+   "do": "Carry a request through raw files, history, marts, extracts, vectors, ML sets and processors, and apply it again after a restore.",
+   "evidence": "Test with a made-up person, including a restore",
+   "months": 6,
+   "frameworks": [
+    "dpdp",
+    "ccpa",
+    "iso27701",
+    "iso27018",
+    "gdpr",
+    "uk-gdpr",
+    "national-privacy"
+   ]
+  },
+  "C10": {
+   "title": "Notice before erasing inactive users",
+   "do": "Where the DPDP Third Schedule applies (reported: very large e-commerce, gaming and social media services), warn the person at least 48 hours before erasure.",
+   "evidence": "Confirmed scope, job order and message log",
+   "months": 6,
+   "frameworks": [
+    "dpdp"
+   ]
+  },
+  "C11": {
+   "title": "Breach response",
+   "do": "Know who decides and the deadline for each rule. Keep lineage good enough to say whose data was affected.",
+   "evidence": "Yearly rehearsal and contact list by role",
+   "months": 12,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27001",
+    "iso27701",
+    "iso27018",
+    "soc2",
+    "pci-dss",
+    "cert-in",
+    "rbi-payments",
+    "sebi-cloud",
+    "irdai",
+    "national-privacy"
+   ]
+  },
+  "C12": {
+   "title": "Storage location",
+   "do": "Pin regions for data, backups, logs, temporary files and support access where a rule requires it.",
+   "evidence": "Infrastructure code, organisation policy and an inventory of regions",
+   "months": 3,
+   "frameworks": [
+    "rbi-payments",
+    "sebi-cloud",
+    "irdai",
+    "abdm",
+    "cert-in"
+   ]
+  },
+  "C13": {
+   "title": "Cross-border transfers",
+   "do": "List every transfer, including remote access and vendors, with its legal mechanism.",
+   "evidence": "Transfer list approved by the privacy role",
+   "months": 6,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "iso27701",
+    "iso27018",
+    "national-privacy"
+   ]
+  },
+  "C14": {
+   "title": "Children",
+   "do": "Establish whether children's data is present, and the age limit and consent rule of each law.",
+   "evidence": "Written answer from the product owner, and an age or consent flag",
+   "months": 12,
+   "frameworks": [
+    "dpdp",
+    "ccpa",
+    "gdpr",
+    "uk-gdpr",
+    "national-privacy"
+   ]
+  },
+  "C15": {
+   "title": "Processors and sub-processors",
+   "do": "Hold a contract, a list and deletion terms for every vendor that touches the data.",
+   "evidence": "Current vendor list",
+   "months": 12,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27001",
+    "iso27701",
+    "iso27018",
+    "soc2",
+    "pci-dss",
+    "rbi-payments",
+    "rbi-data-governance",
+    "sebi-cloud",
+    "irdai",
+    "national-privacy"
+   ]
+  },
+  "C16": {
+   "title": "Records of processing",
+   "do": "Keep an up-to-date record of processing, generated from the register and lineage where possible.",
+   "evidence": "The record, with a date",
+   "months": 6,
+   "frameworks": [
+    "gdpr",
+    "uk-gdpr",
+    "iso27701"
+   ]
+  },
+  "C17": {
+   "title": "Impact assessment",
+   "do": "Assess risky processing before it starts. Significant Data Fiduciaries under DPDP are reported to need one every year.",
+   "evidence": "Assessment or a recorded reason for not needing one",
+   "months": 12,
+   "frameworks": [
+    "dpdp",
+    "ccpa",
+    "iso27701",
+    "gdpr",
+    "uk-gdpr"
+   ]
+  },
+  "C18": {
+   "title": "Opt-out and limited use",
+   "do": "Carry sale, sharing and sensitive-data choices to every downstream use.",
+   "evidence": "Test that opted-out people are excluded",
+   "months": 6,
+   "frameworks": [
+    "ccpa"
+   ]
+  },
+  "C19": {
+   "title": "Health de-identification",
+   "do": "Use Safe Harbor (all 18 identifiers removed, and no knowledge that the rest identifies someone) or a documented expert determination.",
+   "evidence": "Checklist or expert report",
+   "months": 12,
+   "frameworks": [
+    "hipaa"
+   ]
+  },
+  "C20": {
+   "title": "Card data",
+   "do": "Keep it out if possible. Never keep security codes, track data or PINs after authorisation. Show at most the BIN and last four digits. Hash card numbers only with a key.",
+   "evidence": "Scan for card numbers, and scope diagram",
+   "months": 3,
+   "frameworks": [
+    "pci-dss"
+   ]
+  },
+  "C21": {
+   "title": "Access and export requests",
+   "do": "Find and export everything held about one person within the legal time.",
+   "evidence": "Timed test",
+   "months": 12,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "ccpa",
+    "hipaa",
+    "iso27701",
+    "national-privacy"
+   ]
+  },
+  "C22": {
+   "title": "Lineage and metadata",
+   "do": "Capture origin and definitions on arrival, keep them through each step, and name one authoritative source.",
+   "evidence": "Lineage from a key figure back to its source",
+   "months": 6,
+   "frameworks": [
+    "bcbs239",
+    "rbi-data-governance"
+   ]
+  },
+  "C23": {
+   "title": "Controlled change",
+   "do": "Review, test and approve changes, and keep the proof.",
+   "evidence": "Pull requests and release log",
+   "months": 3,
+   "frameworks": [
+    "iso27001",
+    "soc2",
+    "pci-dss",
+    "bcbs239"
+   ]
+  },
+  "C24": {
+   "title": "Backup and recovery",
+   "do": "Back up, restore in a test, and keep backups under the same rules as the data.",
+   "evidence": "Restore test result",
+   "months": 6,
+   "frameworks": [
+    "dpdp",
+    "gdpr",
+    "uk-gdpr",
+    "hipaa",
+    "iso27001",
+    "soc2",
+    "bcbs239"
+   ]
+  }
+ }
+}

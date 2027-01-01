@@ -1,0 +1,2189 @@
+{
+ "note": "Summary from public lists, not legal advice. Confirm at the official source.",
+ "fetched": "2027-01-01",
+ "sources": {
+  "CNIL, data protection around the world (Licence Ouverte)": "2026-02-11",
+  "Digital Privacy Regulations register, digitalprivacyregs.com": "2026-12-24"
+ },
+ "countries": {
+  "AD": {
+   "name": "Andorra",
+   "status": "in force",
+   "law": "Qualified Law 29/2021 on Personal Data Protection",
+   "year": 2021,
+   "authority": "APDA",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/andorra.html"
+  },
+  "AE": {
+   "name": "United Arab Emirates",
+   "status": "adopted, not fully operating",
+   "law": "Federal Decree-Law No. 45/2021 (PDPL); DIFC and ADGM run separate GDPR-style regimes",
+   "year": 2021,
+   "authority": "UAE Data Office (federal); DIFC and ADGM Commissioners in the financial free zones",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/united-arab-emirates.html"
+  },
+  "AF": {
+   "name": "Afghanistan",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/afghanistan.html"
+  },
+  "AG": {
+   "name": "Antigua and Barbuda",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection Act 2013",
+   "year": 2013,
+   "authority": "Information Commissioner (limited operation)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/antigua-and-barbuda.html"
+  },
+  "AL": {
+   "name": "Albania",
+   "status": "in force",
+   "law": "Law No. 124/2024 on Personal Data Protection",
+   "year": 2024,
+   "authority": "Information and Data Protection Commissioner (IDP)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/albania.html"
+  },
+  "AM": {
+   "name": "Armenia",
+   "status": "in force",
+   "law": "Law on Protection of Personal Data",
+   "year": 2015,
+   "authority": "Personal Data Protection Agency (Ministry of Justice)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/armenia.html"
+  },
+  "AO": {
+   "name": "Angola",
+   "status": "in force",
+   "law": "Law 22/11 on Personal Data Protection",
+   "year": 2011,
+   "authority": "APD (operational since 2019)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/angola.html"
+  },
+  "AR": {
+   "name": "Argentina",
+   "status": "in force",
+   "law": "Personal Data Protection Law 25.326",
+   "year": 2000,
+   "authority": "AAIP",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/argentina.html"
+  },
+  "AT": {
+   "name": "Austria",
+   "status": "in force",
+   "law": "GDPR + Datenschutzgesetz (DSG)",
+   "year": 2018,
+   "authority": "Datenschutzbehörde (DSB)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/austria.html"
+  },
+  "AU": {
+   "name": "Australia",
+   "status": "in force",
+   "law": "Privacy Act 1988 + Australian Privacy Principles, amended 2024",
+   "year": 1988,
+   "authority": "Office of the Australian Information Commissioner (OAIC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/australia.html"
+  },
+  "AZ": {
+   "name": "Azerbaijan",
+   "status": "in force",
+   "law": "Law on Personal Data",
+   "year": 2010,
+   "authority": "Ministry of Digital Development and Transport (supervision)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/azerbaijan.html"
+  },
+  "BA": {
+   "name": "Bosnia and Herzegovina",
+   "status": "in force",
+   "law": "Law on Protection of Personal Data (Official Gazette of BiH No. 12/25), replacing the 2006 law",
+   "year": 2025,
+   "authority": "Personal Data Protection Agency (AZLP)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/bosnia-and-herzegovina.html"
+  },
+  "BB": {
+   "name": "Barbados",
+   "status": "in force",
+   "law": "Data Protection Act 2019",
+   "year": 2019,
+   "authority": "Data Protection Commissioner",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/barbados.html"
+  },
+  "BD": {
+   "name": "Bangladesh",
+   "status": "adopted, not fully operating",
+   "law": "Personal Data Protection Act, 2026 (Act No. 63 of 2026)",
+   "year": 2026,
+   "authority": "National Data Management Authority (created by the National Data Management Act, 2026; being set up)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/bangladesh.html"
+  },
+  "BE": {
+   "name": "Belgium",
+   "status": "in force",
+   "law": "GDPR + Data Protection Act of 30 July 2018",
+   "year": 2018,
+   "authority": "Autorité de protection des données / Gegevensbeschermingsautoriteit (APD/GBA)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/belgium.html"
+  },
+  "BF": {
+   "name": "Burkina Faso",
+   "status": "in force",
+   "law": "Law No. 037-2026/ALP on Personal Data Protection, replacing Law 001-2021",
+   "year": 2026,
+   "authority": "ARCOD (merged communications and data protection regulator, in office since December 2026)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/burkina-faso.html"
+  },
+  "BG": {
+   "name": "Bulgaria",
+   "status": "in force",
+   "law": "GDPR + Personal Data Protection Act",
+   "year": 2018,
+   "authority": "Commission for Personal Data Protection (CPDP)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/bulgaria.html"
+  },
+  "BH": {
+   "name": "Bahrain",
+   "status": "in force",
+   "law": "Personal Data Protection Law (Law No. 30 of 2018)",
+   "year": 2018,
+   "authority": "Personal Data Protection Authority (under the Ministry of Justice)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/bahrain.html"
+  },
+  "BI": {
+   "name": "Burundi",
+   "status": "adopted, not fully operating",
+   "law": "Law No. 1/03 of 10 March 2026 on the Protection of Personal Data",
+   "year": 2026,
+   "authority": "Personal Data Protection Agency (created by the law; implementing decree and appointments pending)",
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://digitalprivacyregs.com/burundi.html"
+  },
+  "BJ": {
+   "name": "Benin",
+   "status": "in force",
+   "law": "Digital Code (Law 2017-20), Book on Personal Data",
+   "year": 2017,
+   "authority": "APDP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/benin.html"
+  },
+  "BM": {
+   "name": "Bermuda",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "BN": {
+   "name": "Brunei",
+   "status": "in force",
+   "law": "Personal Data Protection Order, 2025",
+   "year": 2025,
+   "authority": "AITI (Authority for Info-communications Technology Industry)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/brunei.html"
+  },
+  "BO": {
+   "name": "Bolivia",
+   "status": "no general law found",
+   "law": "None; constitutional habeas data only",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/bolivia.html"
+  },
+  "BR": {
+   "name": "Brazil",
+   "status": "in force",
+   "law": "Lei Geral de Proteção de Dados (LGPD)",
+   "year": 2018,
+   "authority": "ANPD (Agência Nacional de Proteção de Dados), a regulatory agency since Law 15.352/2026",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/brazil.html"
+  },
+  "BS": {
+   "name": "Bahamas",
+   "status": "in force",
+   "law": "Data Protection (Privacy of Personal Information) Act 2003; the Data Protection Act, 2025 is not yet in force",
+   "year": 2003,
+   "authority": "Data Protection Commissioner",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/bahamas.html"
+  },
+  "BT": {
+   "name": "Bhutan",
+   "status": "partial rules only",
+   "law": "Information, Communications and Media Act 2018 (data provisions)",
+   "year": 2018,
+   "authority": "BICMA (media and ICT regulator)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/bhutan.html"
+  },
+  "BW": {
+   "name": "Botswana",
+   "status": "in force",
+   "law": "Data Protection Act, 2024 (Act No. 18 of 2024), replacing the 2018 Act",
+   "year": 2024,
+   "authority": "Information and Data Protection Commission",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/botswana.html"
+  },
+  "BY": {
+   "name": "Belarus",
+   "status": "in force",
+   "law": "Law No. 99-Z on Personal Data Protection",
+   "year": 2021,
+   "authority": "National Personal Data Protection Center (NPDPC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/belarus.html"
+  },
+  "BZ": {
+   "name": "Belize",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection Act 2021 (No. 45 of 2021)",
+   "year": 2021,
+   "authority": "Data Protection Commissioner under the Act",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/belize.html"
+  },
+  "CA": {
+   "name": "Canada",
+   "status": "in force",
+   "law": "PIPEDA + CASL + Quebec Law 25 (provincial)",
+   "year": 2000,
+   "authority": "Office of the Privacy Commissioner (OPC); provincial commissioners in QC, BC, AB",
+   "eu_adequate": "partly",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/canada.html"
+  },
+  "CD": {
+   "name": "Democratic Republic of the Congo",
+   "status": "in force",
+   "law": "Digital Code (Ordonnance-loi 23/010 of 2023), personal data provisions",
+   "year": 2023,
+   "authority": "ARPTC (telecoms regulator, acting until the data protection authority is installed)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/democratic-republic-of-the-congo.html"
+  },
+  "CF": {
+   "name": "Central African Republic",
+   "status": "adopted, not fully operating",
+   "law": "Law No. 24.001 on the Protection of Personal Data",
+   "year": 2024,
+   "authority": "Data protection agency provided by law, not yet created; the Ministry of Digital Economy supervises in the interim",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/central-african-republic.html"
+  },
+  "CG": {
+   "name": "Republic of the Congo",
+   "status": "in force",
+   "law": "Law 29-2019 on Personal Data Protection",
+   "year": 2019,
+   "authority": "National Personal Data Protection Commission (installed January 2026)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/republic-of-the-congo.html"
+  },
+  "CH": {
+   "name": "Switzerland",
+   "status": "in force",
+   "law": "Federal Act on Data Protection (revFADP)",
+   "year": 2023,
+   "authority": "FDPIC",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/switzerland.html"
+  },
+  "CI": {
+   "name": "Cote d'Ivoire",
+   "status": "in force",
+   "law": "Law 2013-450 on Personal Data Protection",
+   "year": 2013,
+   "authority": "ARTCI",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/cote-divoire.html"
+  },
+  "CL": {
+   "name": "Chile",
+   "status": "adopted, not fully operating",
+   "law": "Law 21.719 (2024), replacing Law 19.628 (1999); start moved to 15 October 2027 by Law 21.855",
+   "year": 2024,
+   "authority": "Agencia de Protección de Datos Personales (board not yet appointed)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/chile.html"
+  },
+  "CM": {
+   "name": "Cameroon",
+   "status": "adopted, not fully operating",
+   "law": "Law No. 2024/017 of 23 December 2024 on Personal Data Protection",
+   "year": 2024,
+   "authority": "Personal Data Protection Authority (requires a presidential decree; not yet established)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/cameroon.html"
+  },
+  "CN": {
+   "name": "China",
+   "status": "in force",
+   "law": "Personal Information Protection Law (PIPL) + Data Security Law + Cybersecurity Law",
+   "year": 2021,
+   "authority": "Cyberspace Administration of China (CAC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/china.html"
+  },
+  "CO": {
+   "name": "Colombia",
+   "status": "in force",
+   "law": "Law 1581 of 2012 (habeas data)",
+   "year": 2012,
+   "authority": "Superintendence of Industry and Commerce (SIC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/colombia.html"
+  },
+  "CR": {
+   "name": "Costa Rica",
+   "status": "in force",
+   "law": "Law 8968 on Protection of the Person Regarding Processing of Personal Data",
+   "year": 2011,
+   "authority": "PRODHAB",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/costa-rica.html"
+  },
+  "CU": {
+   "name": "Cuba",
+   "status": "in force",
+   "law": "Law 149 of 2022 on Personal Data Protection",
+   "year": 2022,
+   "authority": "State supervision; no independent DPA",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/cuba.html"
+  },
+  "CV": {
+   "name": "Cabo Verde",
+   "status": "in force",
+   "law": "Law 133/V/2001 as amended (2013, 2021)",
+   "year": 2001,
+   "authority": "CNPD",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/cabo-verde.html"
+  },
+  "CY": {
+   "name": "Cyprus",
+   "status": "in force",
+   "law": "GDPR + Law 125(I)/2018",
+   "year": 2018,
+   "authority": "Commissioner for Personal Data Protection",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/cyprus.html"
+  },
+  "CZ": {
+   "name": "Czechia",
+   "status": "in force",
+   "law": "GDPR + Act No. 110/2019 on Personal Data Processing",
+   "year": 2019,
+   "authority": "UOOU",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/czechia.html"
+  },
+  "DE": {
+   "name": "Germany",
+   "status": "in force",
+   "law": "GDPR + BDSG + TDDDG (cookies and terminal equipment)",
+   "year": 2018,
+   "authority": "BfDI plus 17 state DPAs (Bavaria has two)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/germany.html"
+  },
+  "DJ": {
+   "name": "Djibouti",
+   "status": "adopted, not fully operating",
+   "law": "Digital Code (Law No. 019/AN/23/9ème L), Book I on personal data protection",
+   "year": 2025,
+   "authority": "National Commission for the Protection of Personal Data (provided by the Code; not yet established)",
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://digitalprivacyregs.com/djibouti.html"
+  },
+  "DK": {
+   "name": "Denmark",
+   "status": "in force",
+   "law": "GDPR + Danish Data Protection Act",
+   "year": 2018,
+   "authority": "Datatilsynet",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/denmark.html"
+  },
+  "DM": {
+   "name": "Dominica",
+   "status": "no general law found",
+   "law": "None in force",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/dominica.html"
+  },
+  "DO": {
+   "name": "Dominican Republic",
+   "status": "in force",
+   "law": "Law 172-13 on Personal Data Protection",
+   "year": 2013,
+   "authority": "Superintendence of Banks (credit data); no general DPA",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/dominican-republic.html"
+  },
+  "DZ": {
+   "name": "Algeria",
+   "status": "in force",
+   "law": "Law No. 18-07 on Personal Data Protection, amended by Law No. 25-11 of 2025",
+   "year": 2018,
+   "authority": "ANPDP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/algeria.html"
+  },
+  "EC": {
+   "name": "Ecuador",
+   "status": "in force",
+   "law": "Organic Law on Personal Data Protection (LOPDP)",
+   "year": 2021,
+   "authority": "Superintendence of Personal Data Protection (SPDP), the authority since April 2024",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/ecuador.html"
+  },
+  "EE": {
+   "name": "Estonia",
+   "status": "in force",
+   "law": "GDPR + Personal Data Protection Act",
+   "year": 2019,
+   "authority": "Andmekaitse Inspektsioon (AKI)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/estonia.html"
+  },
+  "EG": {
+   "name": "Egypt",
+   "status": "in force",
+   "law": "Personal Data Protection Law No. 151 of 2020",
+   "year": 2020,
+   "authority": "Personal Data Protection Center (PDPC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/egypt.html"
+  },
+  "EH": {
+   "name": "Western Sahara",
+   "status": "no general law found",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "ER": {
+   "name": "Eritrea",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/eritrea.html"
+  },
+  "ES": {
+   "name": "Spain",
+   "status": "in force",
+   "law": "GDPR + LOPDGDD (Organic Law 3/2018) + LSSI",
+   "year": 2018,
+   "authority": "AEPD",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/spain.html"
+  },
+  "ET": {
+   "name": "Ethiopia",
+   "status": "in force",
+   "law": "Personal Data Protection Proclamation No. 1321/2024",
+   "year": 2024,
+   "authority": "Ethiopian Communications Authority (ECA), which registers and licenses data handlers",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/ethiopia.html"
+  },
+  "FI": {
+   "name": "Finland",
+   "status": "in force",
+   "law": "GDPR + Data Protection Act (1050/2018)",
+   "year": 2018,
+   "authority": "Office of the Data Protection Ombudsman",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/finland.html"
+  },
+  "FJ": {
+   "name": "Fiji",
+   "status": "bill only",
+   "law": "Personal data protection bill (in development); constitutional privacy right",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/fiji.html"
+  },
+  "FM": {
+   "name": "Micronesia",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/micronesia.html"
+  },
+  "FO": {
+   "name": "Faroe Islands",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "yes",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "FR": {
+   "name": "France",
+   "status": "in force",
+   "law": "GDPR + Loi Informatique et Libertés (1978, as amended)",
+   "year": 2018,
+   "authority": "CNIL",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/france.html"
+  },
+  "GA": {
+   "name": "Gabon",
+   "status": "in force",
+   "law": "Law 001/2011 on Personal Data Protection (amended 2023)",
+   "year": 2011,
+   "authority": "APDPVP (replaced the CNPDCP in 2023)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/gabon.html"
+  },
+  "GB": {
+   "name": "United Kingdom",
+   "status": "in force",
+   "law": "UK GDPR + Data Protection Act 2018 + PECR, amended by the Data (Use and Access) Act 2025",
+   "year": 2018,
+   "authority": "Information Commission (operating as the ICO), board-led since September 30, 2026",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/united-kingdom.html"
+  },
+  "GD": {
+   "name": "Grenada",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection Act 2023",
+   "year": 2023,
+   "authority": "Information Commission (a three-member body under the Act; commencement order pending)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/grenada.html"
+  },
+  "GE": {
+   "name": "Georgia",
+   "status": "in force",
+   "law": "Law on Personal Data Protection (2023)",
+   "year": 2023,
+   "authority": "State Audit Office (took over from the Personal Data Protection Service in March 2026)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/georgia.html"
+  },
+  "GF": {
+   "name": "French Guiana",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "FR"
+  },
+  "GG": {
+   "name": "Guernsey",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "yes",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "GH": {
+   "name": "Ghana",
+   "status": "in force",
+   "law": "Data Protection Act 2012 (Act 843)",
+   "year": 2012,
+   "authority": "Data Protection Commission",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/ghana.html"
+  },
+  "GI": {
+   "name": "Gibraltar",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "GL": {
+   "name": "Greenland",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "GM": {
+   "name": "Gambia",
+   "status": "adopted, not fully operating",
+   "law": "Personal Data Protection and Privacy Act, 2025 (Act No. 11 of 2025)",
+   "year": 2025,
+   "authority": "Information Commission (established under the Access to Information Act 2021), with its data protection role still being built",
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://digitalprivacyregs.com/gambia.html"
+  },
+  "GN": {
+   "name": "Guinea",
+   "status": "in force",
+   "law": "Law L/2016/037 (cybersecurity and personal data provisions)",
+   "year": 2016,
+   "authority": "Authority provided by law; not yet constituted",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/guinea.html"
+  },
+  "GP": {
+   "name": "Guadeloupe",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "FR"
+  },
+  "GQ": {
+   "name": "Equatorial Guinea",
+   "status": "adopted, not fully operating",
+   "law": "Law 1/2016 on Personal Data Protection",
+   "year": 2016,
+   "authority": "Governing Body for the Protection of Personal Data (provided by law; never constituted)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/equatorial-guinea.html"
+  },
+  "GR": {
+   "name": "Greece",
+   "status": "in force",
+   "law": "GDPR + Law 4624/2019",
+   "year": 2019,
+   "authority": "Hellenic DPA (HDPA)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/greece.html"
+  },
+  "GT": {
+   "name": "Guatemala",
+   "status": "bill only",
+   "law": "Data protection bills (pending); access-to-information law covers state data",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/guatemala.html"
+  },
+  "GW": {
+   "name": "Guinea-Bissau",
+   "status": "bill only",
+   "law": "Draft data protection law (approved by the Council of Ministers with changes, May 2026)",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/guinea-bissau.html"
+  },
+  "GY": {
+   "name": "Guyana",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection Act 2023",
+   "year": 2023,
+   "authority": "Data Protection Commissioner (appointed February 2026); commencement order pending",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/guyana.html"
+  },
+  "HK": {
+   "name": "Hong Kong",
+   "status": "in force",
+   "law": "Personal Data (Privacy) Ordinance (PDPO)",
+   "year": 1996,
+   "authority": "Privacy Commissioner for Personal Data (PCPD)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/hong-kong.html"
+  },
+  "HN": {
+   "name": "Honduras",
+   "status": "bill only",
+   "law": "Data protection bill (pending); constitutional habeas data",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/honduras.html"
+  },
+  "HR": {
+   "name": "Croatia",
+   "status": "in force",
+   "law": "GDPR + Act on the Implementation of the GDPR",
+   "year": 2018,
+   "authority": "AZOP",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/croatia.html"
+  },
+  "HT": {
+   "name": "Haiti",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/haiti.html"
+  },
+  "HU": {
+   "name": "Hungary",
+   "status": "in force",
+   "law": "GDPR + Act CXII of 2011 (Info Act)",
+   "year": 2018,
+   "authority": "NAIH",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/hungary.html"
+  },
+  "ID": {
+   "name": "Indonesia",
+   "status": "in force",
+   "law": "Personal Data Protection Law (Law 27/2022)",
+   "year": 2022,
+   "authority": "PDP supervisory agency mandated by law, still not established; the Ministry of Communication and Digital Affairs (Komdigi) supervises in the interim",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/indonesia.html"
+  },
+  "IE": {
+   "name": "Ireland",
+   "status": "in force",
+   "law": "GDPR + Data Protection Act 2018",
+   "year": 2018,
+   "authority": "Data Protection Commission (DPC)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/ireland.html"
+  },
+  "IL": {
+   "name": "Israel",
+   "status": "in force",
+   "law": "Protection of Privacy Law 1981, transformed by Amendment 13 (2024)",
+   "year": 1981,
+   "authority": "Privacy Protection Authority (PPA)",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/israel.html"
+  },
+  "IM": {
+   "name": "Isle of Man",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "yes",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "IN": {
+   "name": "India",
+   "status": "adopted, not fully operating",
+   "law": "Digital Personal Data Protection Act, 2023 + DPDP Rules, 2025",
+   "year": 2023,
+   "authority": "Data Protection Board of India (legally established November 2025; being set up)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/india.html"
+  },
+  "IQ": {
+   "name": "Iraq",
+   "status": "no general law found",
+   "law": "None; constitutional privacy right and sectoral rules",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/iraq.html"
+  },
+  "IR": {
+   "name": "Iran",
+   "status": "bill only",
+   "law": "Personal Data Protection and Safeguarding Bill (pending); e-commerce law has limited data rules",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/iran.html"
+  },
+  "IS": {
+   "name": "Iceland",
+   "status": "in force",
+   "law": "GDPR (via EEA) + Act 90/2018",
+   "year": 2018,
+   "authority": "Personuvernd",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/iceland.html"
+  },
+  "IT": {
+   "name": "Italy",
+   "status": "in force",
+   "law": "GDPR + Privacy Code (D.Lgs. 196/2003, as amended)",
+   "year": 2018,
+   "authority": "Garante",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/italy.html"
+  },
+  "JE": {
+   "name": "Jersey",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "yes",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "JM": {
+   "name": "Jamaica",
+   "status": "in force",
+   "law": "Data Protection Act 2020",
+   "year": 2020,
+   "authority": "Office of the Information Commissioner (OIC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/jamaica.html"
+  },
+  "JO": {
+   "name": "Jordan",
+   "status": "in force",
+   "law": "Personal Data Protection Law No. 24 of 2023",
+   "year": 2023,
+   "authority": "Personal Data Protection Council / unit within the Ministry of Digital Economy",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/jordan.html"
+  },
+  "JP": {
+   "name": "Japan",
+   "status": "in force",
+   "law": "Act on the Protection of Personal Information (APPI)",
+   "year": 2003,
+   "authority": "Personal Information Protection Commission (PPC)",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/japan.html"
+  },
+  "KE": {
+   "name": "Kenya",
+   "status": "in force",
+   "law": "Data Protection Act 2019",
+   "year": 2019,
+   "authority": "Office of the Data Protection Commissioner (ODPC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/kenya.html"
+  },
+  "KG": {
+   "name": "Kyrgyzstan",
+   "status": "in force",
+   "law": "Digital Code (Law No. 178 of 2025), personal data provisions; replaced the 2008 Law on Personal Information",
+   "year": 2025,
+   "authority": "State Personal Data Protection Agency",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/kyrgyzstan.html"
+  },
+  "KH": {
+   "name": "Cambodia",
+   "status": "bill only",
+   "law": "Draft personal data protection law (pending); e-commerce and consumer protection laws carry data duties",
+   "year": null,
+   "authority": "None yet (Ministry of Post and Telecommunications drafting)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/cambodia.html"
+  },
+  "KI": {
+   "name": "Kiribati",
+   "status": "bill only",
+   "law": "Data Protection Bill 2025 (first reading April 2025); no law confirmed in force",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/kiribati.html"
+  },
+  "KM": {
+   "name": "Comoros",
+   "status": "adopted, not fully operating",
+   "law": "Law on the Protection of Personal Data (adopted by the Assembly, June 2014)",
+   "year": 2014,
+   "authority": "National commission provided by law; never constituted",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/comoros.html"
+  },
+  "KN": {
+   "name": "Saint Kitts and Nevis",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection Act 2018 (not commenced)",
+   "year": 2018,
+   "authority": "Information Commissioner (provided by the Act)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/saint-kitts-and-nevis.html"
+  },
+  "KP": {
+   "name": "North Korea",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/north-korea.html"
+  },
+  "KR": {
+   "name": "South Korea",
+   "status": "in force",
+   "law": "Personal Information Protection Act (PIPA), overhauled 2023",
+   "year": 2011,
+   "authority": "Personal Information Protection Commission (PIPC)",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/south-korea.html"
+  },
+  "KW": {
+   "name": "Kuwait",
+   "status": "partial rules only",
+   "law": "CITRA Data Privacy Protection Regulation (2021, updated 2024); no standalone statute",
+   "year": 2021,
+   "authority": "CITRA (Communication and Information Technology Regulatory Authority)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/kuwait.html"
+  },
+  "KY": {
+   "name": "Cayman Islands",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "KZ": {
+   "name": "Kazakhstan",
+   "status": "in force",
+   "law": "Law on Personal Data and its Protection",
+   "year": 2013,
+   "authority": "Ministry of Artificial Intelligence and Digital Development (successor to the Ministry of Digital Development since September 2025)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/kazakhstan.html"
+  },
+  "LA": {
+   "name": "Laos",
+   "status": "partial rules only",
+   "law": "Law on Electronic Data Protection (2017)",
+   "year": 2017,
+   "authority": "Ministry of Technology and Communications",
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://digitalprivacyregs.com/laos.html"
+  },
+  "LB": {
+   "name": "Lebanon",
+   "status": "in force",
+   "law": "Law No. 81/2018 on Electronic Transactions and Personal Data",
+   "year": 2018,
+   "authority": "Ministry of Economy and Trade (licensing role)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/lebanon.html"
+  },
+  "LC": {
+   "name": "Saint Lucia",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection Act 2011, partly in force since 31 January 2023",
+   "year": 2011,
+   "authority": "Data Protection Commissioner (that Part of the Act has not commenced)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/saint-lucia.html"
+  },
+  "LI": {
+   "name": "Liechtenstein",
+   "status": "in force",
+   "law": "GDPR (via EEA) + Data Protection Act 2018",
+   "year": 2018,
+   "authority": "Datenschutzstelle",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/liechtenstein.html"
+  },
+  "LK": {
+   "name": "Sri Lanka",
+   "status": "adopted, not fully operating",
+   "law": "Personal Data Protection Act No. 9 of 2022, amended by Act No. 22 of 2025",
+   "year": 2022,
+   "authority": "Data Protection Authority of Sri Lanka (operating)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/sri-lanka.html"
+  },
+  "LR": {
+   "name": "Liberia",
+   "status": "adopted, not fully operating",
+   "law": "Personal Data Protection and Privacy Act (approved March 2026)",
+   "year": 2026,
+   "authority": "Independent Information Commission (designated authority; no regulations yet)",
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://digitalprivacyregs.com/liberia.html"
+  },
+  "LS": {
+   "name": "Lesotho",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection Act 2011",
+   "year": 2011,
+   "authority": "Commission provided by law; never fully operational",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/lesotho.html"
+  },
+  "LT": {
+   "name": "Lithuania",
+   "status": "in force",
+   "law": "GDPR + Law on Legal Protection of Personal Data",
+   "year": 2018,
+   "authority": "VDAI",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/lithuania.html"
+  },
+  "LU": {
+   "name": "Luxembourg",
+   "status": "in force",
+   "law": "GDPR + Law of 1 August 2018",
+   "year": 2018,
+   "authority": "CNPD",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/luxembourg.html"
+  },
+  "LV": {
+   "name": "Latvia",
+   "status": "in force",
+   "law": "GDPR + Personal Data Processing Law",
+   "year": 2018,
+   "authority": "Data State Inspectorate (DVI)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/latvia.html"
+  },
+  "LY": {
+   "name": "Libya",
+   "status": "bill only",
+   "law": "Draft data protection law (under review)",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/libya.html"
+  },
+  "MA": {
+   "name": "Morocco",
+   "status": "in force",
+   "law": "Law No. 09-08 on Personal Data Protection",
+   "year": 2009,
+   "authority": "CNDP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/morocco.html"
+  },
+  "MC": {
+   "name": "Monaco",
+   "status": "in force",
+   "law": "Law No. 1.565 on Personal Data Protection",
+   "year": 2024,
+   "authority": "APDP (formerly CCIN)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/monaco.html"
+  },
+  "MD": {
+   "name": "Moldova",
+   "status": "in force",
+   "law": "Law No. 195/2024 on Personal Data Protection, in force since 23 August 2026",
+   "year": 2024,
+   "authority": "NCPDP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/moldova.html"
+  },
+  "ME": {
+   "name": "Montenegro",
+   "status": "in force",
+   "law": "Law on Personal Data Protection (2008, as amended); GDPR-aligned replacement adopted September 2026, applying from 19 March 2027",
+   "year": 2008,
+   "authority": "AZLP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/montenegro.html"
+  },
+  "MG": {
+   "name": "Madagascar",
+   "status": "adopted, not fully operating",
+   "law": "Law 2014-038 on Personal Data Protection",
+   "year": 2014,
+   "authority": "CMIL (members sworn in August 2025)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/madagascar.html"
+  },
+  "MH": {
+   "name": "Marshall Islands",
+   "status": "partial rules only",
+   "law": "Personal Data Protection Act 2025 (P.L. 2025-43), public sector only",
+   "year": 2025,
+   "authority": "Economic Policy, Planning and Statistics Office (for government bodies)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/marshall-islands.html"
+  },
+  "MK": {
+   "name": "North Macedonia",
+   "status": "in force",
+   "law": "Law on Personal Data Protection",
+   "year": 2020,
+   "authority": "Agency for Personal Data Protection",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/north-macedonia.html"
+  },
+  "ML": {
+   "name": "Mali",
+   "status": "in force",
+   "law": "Law 2013-015 on Personal Data Protection",
+   "year": 2013,
+   "authority": "APDP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/mali.html"
+  },
+  "MM": {
+   "name": "Myanmar",
+   "status": "partial rules only",
+   "law": "Cybersecurity Law (2025) data provisions; Law Protecting Privacy and Security of Citizens (2017, partly suspended)",
+   "year": 2025,
+   "authority": "Military-controlled ministries",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/myanmar.html"
+  },
+  "MN": {
+   "name": "Mongolia",
+   "status": "in force",
+   "law": "Law on Personal Data Protection",
+   "year": 2021,
+   "authority": "National Human Rights Commission (oversight role)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/mongolia.html"
+  },
+  "MO": {
+   "name": "Macau",
+   "status": "in force",
+   "law": "Personal Data Protection Act (Law 8/2005)",
+   "year": 2005,
+   "authority": "Office for Personal Data Protection (GPDP)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/macau.html"
+  },
+  "MQ": {
+   "name": "Martinique",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "FR"
+  },
+  "MR": {
+   "name": "Mauritania",
+   "status": "in force",
+   "law": "Law 2017-020 on Personal Data Protection",
+   "year": 2017,
+   "authority": "APD (Authority for Personal Data Protection)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/mauritania.html"
+  },
+  "MT": {
+   "name": "Malta",
+   "status": "in force",
+   "law": "GDPR + Data Protection Act (Cap. 586)",
+   "year": 2018,
+   "authority": "IDPC",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/malta.html"
+  },
+  "MU": {
+   "name": "Mauritius",
+   "status": "in force",
+   "law": "Data Protection Act 2017",
+   "year": 2017,
+   "authority": "Data Protection Office",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/mauritius.html"
+  },
+  "MV": {
+   "name": "Maldives",
+   "status": "adopted, not fully operating",
+   "law": "Law No. 31/2026 on data protection and privacy, in force from 23 June 2027",
+   "year": 2026,
+   "authority": "Information Commissioner (acting as Privacy Commissioner, answerable to Parliament)",
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://digitalprivacyregs.com/maldives.html"
+  },
+  "MW": {
+   "name": "Malawi",
+   "status": "in force",
+   "law": "Data Protection Act 2024",
+   "year": 2024,
+   "authority": "Malawi Communications Regulatory Authority (MACRA)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/malawi.html"
+  },
+  "MX": {
+   "name": "Mexico",
+   "status": "in force",
+   "law": "Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP 2025)",
+   "year": 2025,
+   "authority": "Secretariat of Anti-Corruption and Good Governance (SABG), replacing the dissolved INAI",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/mexico.html"
+  },
+  "MY": {
+   "name": "Malaysia",
+   "status": "in force",
+   "law": "Personal Data Protection Act 2010, amended 2024",
+   "year": 2010,
+   "authority": "Personal Data Protection Commissioner (JPDP)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/malaysia.html"
+  },
+  "MZ": {
+   "name": "Mozambique",
+   "status": "bill only",
+   "law": "Personal Data Protection bill (approved by Parliament in December 2026, awaiting promulgation)",
+   "year": null,
+   "authority": "None yet (the draft gives the role to the ICT regulator, INTIC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/mozambique.html"
+  },
+  "NA": {
+   "name": "Namibia",
+   "status": "bill only",
+   "law": "Data Protection Bill (long pending)",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/namibia.html"
+  },
+  "NC": {
+   "name": "New Caledonia",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "FR"
+  },
+  "NE": {
+   "name": "Niger",
+   "status": "in force",
+   "law": "Law No. 2022-59 of 16 December 2022 on Personal Data Protection",
+   "year": 2022,
+   "authority": "None (the HAPDP was abolished in June 2026)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/niger.html"
+  },
+  "NG": {
+   "name": "Nigeria",
+   "status": "in force",
+   "law": "Nigeria Data Protection Act (NDPA) 2023 + GAID 2025",
+   "year": 2023,
+   "authority": "Nigeria Data Protection Commission (NDPC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/nigeria.html"
+  },
+  "NI": {
+   "name": "Nicaragua",
+   "status": "adopted, not fully operating",
+   "law": "Law 787 on Personal Data Protection",
+   "year": 2012,
+   "authority": "DIPRODAP (provided by law, never operational)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/nicaragua.html"
+  },
+  "NL": {
+   "name": "Netherlands",
+   "status": "in force",
+   "law": "GDPR + GDPR Implementation Act (UAVG)",
+   "year": 2018,
+   "authority": "Autoriteit Persoonsgegevens (AP)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/netherlands.html"
+  },
+  "NO": {
+   "name": "Norway",
+   "status": "in force",
+   "law": "GDPR (via EEA) + Personal Data Act 2018",
+   "year": 2018,
+   "authority": "Datatilsynet",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/norway.html"
+  },
+  "NP": {
+   "name": "Nepal",
+   "status": "in force",
+   "law": "Individual Privacy Act, 2075 (2018)",
+   "year": 2018,
+   "authority": "No dedicated DPA; enforcement through courts and the National Information Commission for related matters",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/nepal.html"
+  },
+  "NR": {
+   "name": "Nauru",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/nauru.html"
+  },
+  "NZ": {
+   "name": "New Zealand",
+   "status": "in force",
+   "law": "Privacy Act 2020",
+   "year": 2020,
+   "authority": "Office of the Privacy Commissioner (OPC)",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/new-zealand.html"
+  },
+  "OM": {
+   "name": "Oman",
+   "status": "in force",
+   "law": "Personal Data Protection Law (Royal Decree 6/2022), amended by Royal Decree 68/2026",
+   "year": 2022,
+   "authority": "Ministry of Transport, Communications and IT",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/oman.html"
+  },
+  "PA": {
+   "name": "Panama",
+   "status": "in force",
+   "law": "Law 81 of 2019 on Personal Data Protection",
+   "year": 2019,
+   "authority": "ANTAI",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/panama.html"
+  },
+  "PE": {
+   "name": "Peru",
+   "status": "in force",
+   "law": "Law 29733 on Personal Data Protection + 2024 Regulation",
+   "year": 2011,
+   "authority": "ANPD (National Authority, within the Ministry of Justice)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/peru.html"
+  },
+  "PF": {
+   "name": "French Polynesia",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "FR"
+  },
+  "PG": {
+   "name": "Papua New Guinea",
+   "status": "bill only",
+   "law": "Draft Data Governance and Data Protection Bill 2026 (in consultation); Digital Government Act touches public-sector data",
+   "year": null,
+   "authority": "None yet (the draft proposes the ICT regulator, NICTA, as interim administrator)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/papua-new-guinea.html"
+  },
+  "PH": {
+   "name": "Philippines",
+   "status": "in force",
+   "law": "Data Privacy Act of 2012 (RA 10173)",
+   "year": 2012,
+   "authority": "National Privacy Commission (NPC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/philippines.html"
+  },
+  "PK": {
+   "name": "Pakistan",
+   "status": "bill only",
+   "law": "Personal Data Protection Bill (pending); PECA 2016 covers cyber offenses",
+   "year": null,
+   "authority": "None yet (bill proposes a National Commission for Personal Data Protection)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/pakistan.html"
+  },
+  "PL": {
+   "name": "Poland",
+   "status": "in force",
+   "law": "GDPR + Personal Data Protection Act 2018",
+   "year": 2018,
+   "authority": "UODO",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/poland.html"
+  },
+  "PR": {
+   "name": "Puerto Rico",
+   "status": "no general law found",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "US"
+  },
+  "PS": {
+   "name": "Palestine",
+   "status": "no general law found",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "PT": {
+   "name": "Portugal",
+   "status": "in force",
+   "law": "GDPR + Law 58/2019",
+   "year": 2019,
+   "authority": "CNPD",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/portugal.html"
+  },
+  "PW": {
+   "name": "Palau",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/palau.html"
+  },
+  "PY": {
+   "name": "Paraguay",
+   "status": "adopted, not fully operating",
+   "law": "Law No. 7593/2025 on Personal Data Protection",
+   "year": 2025,
+   "authority": "National Personal Data Protection Agency, a unit under the ICT ministry (MITIC), not yet operating",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/paraguay.html"
+  },
+  "QA": {
+   "name": "Qatar",
+   "status": "in force",
+   "law": "Law No. 13 of 2016 on Personal Data Privacy Protection",
+   "year": 2016,
+   "authority": "National Cyber Governance and Assurance Affairs (NCGAA) under the NCSA; QFC has its own regime",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/qatar.html"
+  },
+  "RE": {
+   "name": "Reunion",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "FR"
+  },
+  "RO": {
+   "name": "Romania",
+   "status": "in force",
+   "law": "GDPR + Law 190/2018",
+   "year": 2018,
+   "authority": "ANSPDCP",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/romania.html"
+  },
+  "RS": {
+   "name": "Serbia",
+   "status": "in force",
+   "law": "Law on Personal Data Protection",
+   "year": 2018,
+   "authority": "Commissioner for Information of Public Importance and Personal Data Protection",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/serbia.html"
+  },
+  "RU": {
+   "name": "Russia",
+   "status": "in force",
+   "law": "Federal Law No. 152-FZ on Personal Data",
+   "year": 2006,
+   "authority": "Roskomnadzor",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/russia.html"
+  },
+  "RW": {
+   "name": "Rwanda",
+   "status": "in force",
+   "law": "Law No. 058/2021 on Personal Data Protection and Privacy",
+   "year": 2021,
+   "authority": "National Cyber Security Authority (NCSA)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/rwanda.html"
+  },
+  "SA": {
+   "name": "Saudi Arabia",
+   "status": "in force",
+   "law": "Personal Data Protection Law (PDPL), amended 2023",
+   "year": 2021,
+   "authority": "Saudi Data and AI Authority (SDAIA)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/saudi-arabia.html"
+  },
+  "SB": {
+   "name": "Solomon Islands",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/solomon-islands.html"
+  },
+  "SC": {
+   "name": "Seychelles",
+   "status": "in force",
+   "law": "Data Protection Act 2023",
+   "year": 2023,
+   "authority": "Information Commission",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/seychelles.html"
+  },
+  "SD": {
+   "name": "Sudan",
+   "status": "bill only",
+   "law": "Draft Data and Artificial Intelligence Regulation Bill (approved by the cabinet, November 2026)",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/sudan.html"
+  },
+  "SE": {
+   "name": "Sweden",
+   "status": "in force",
+   "law": "GDPR + Data Protection Act (2018:218)",
+   "year": 2018,
+   "authority": "IMY",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/sweden.html"
+  },
+  "SG": {
+   "name": "Singapore",
+   "status": "in force",
+   "law": "Personal Data Protection Act (PDPA) 2012, amended 2020",
+   "year": 2012,
+   "authority": "Personal Data Protection Commission (PDPC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/singapore.html"
+  },
+  "SI": {
+   "name": "Slovenia",
+   "status": "in force",
+   "law": "GDPR + ZVOP-2 (2023)",
+   "year": 2023,
+   "authority": "Information Commissioner (IP-RS)",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/slovenia.html"
+  },
+  "SK": {
+   "name": "Slovakia",
+   "status": "in force",
+   "law": "GDPR + Act No. 18/2018, replaced by Act No. 339/2026 from 1 January 2027",
+   "year": 2018,
+   "authority": "Office for Personal Data Protection",
+   "eu_adequate": "member",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/slovakia.html"
+  },
+  "SL": {
+   "name": "Sierra Leone",
+   "status": "bill only",
+   "law": "Data Protection and Right to Access Information Bill (second reading passed November 2026); cybersecurity law 2021",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/sierra-leone.html"
+  },
+  "SM": {
+   "name": "San Marino",
+   "status": "in force",
+   "law": "Law No. 171/2018 on Personal Data Protection",
+   "year": 2018,
+   "authority": "Data Protection Authority of San Marino",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/san-marino.html"
+  },
+  "SN": {
+   "name": "Senegal",
+   "status": "in force",
+   "law": "Law 2008-12 on Personal Data Protection",
+   "year": 2008,
+   "authority": "CDP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/senegal.html"
+  },
+  "SO": {
+   "name": "Somalia",
+   "status": "in force",
+   "law": "Data Protection Act 2023",
+   "year": 2023,
+   "authority": "Data Protection Authority",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/somalia.html"
+  },
+  "SR": {
+   "name": "Suriname",
+   "status": "bill only",
+   "law": "Draft Privacy and Personal Data Protection Act (pending in the National Assembly)",
+   "year": null,
+   "authority": "None yet",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/suriname.html"
+  },
+  "SS": {
+   "name": "South Sudan",
+   "status": "bill only",
+   "law": "Draft Data Protection Bill (validated at a 2026 workshop); no law in force",
+   "year": null,
+   "authority": "None yet (the National Communication Authority is leading the draft)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/south-sudan.html"
+  },
+  "ST": {
+   "name": "Sao Tome and Principe",
+   "status": "in force",
+   "law": "Law 3/2016 on Personal Data Protection",
+   "year": 2016,
+   "authority": "ANPDP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/sao-tome-and-principe.html"
+  },
+  "SV": {
+   "name": "El Salvador",
+   "status": "in force",
+   "law": "Personal Data Protection Law (2024)",
+   "year": 2024,
+   "authority": "State Cybersecurity Agency (ACE)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/el-salvador.html"
+  },
+  "SY": {
+   "name": "Syria",
+   "status": "adopted, not fully operating",
+   "law": "Law No. 12 of 2024 on the Protection of Electronic Personal Data",
+   "year": 2024,
+   "authority": "Personal Data Protection Authority provided by law; operating status unclear",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/syria.html"
+  },
+  "SZ": {
+   "name": "Eswatini",
+   "status": "in force",
+   "law": "Data Protection Act 2022",
+   "year": 2022,
+   "authority": "Eswatini Communications Commission (data protection unit)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/eswatini.html"
+  },
+  "TD": {
+   "name": "Chad",
+   "status": "in force",
+   "law": "Law 007/PR/2015 on Personal Data Protection",
+   "year": 2015,
+   "authority": "ANSICE",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/chad.html"
+  },
+  "TF": {
+   "name": "French Southern Territories",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "FR"
+  },
+  "TG": {
+   "name": "Togo",
+   "status": "in force",
+   "law": "Law 2019-014 on Personal Data Protection",
+   "year": 2019,
+   "authority": "IPDCP",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/togo.html"
+  },
+  "TH": {
+   "name": "Thailand",
+   "status": "in force",
+   "law": "Personal Data Protection Act (PDPA)",
+   "year": 2019,
+   "authority": "Personal Data Protection Committee (PDPC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/thailand.html"
+  },
+  "TJ": {
+   "name": "Tajikistan",
+   "status": "in force",
+   "law": "Law on Personal Data Protection",
+   "year": 2018,
+   "authority": "Communications service under the Government",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/tajikistan.html"
+  },
+  "TL": {
+   "name": "Timor-Leste",
+   "status": "no general law found",
+   "law": "None; constitutional privacy right",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/timor-leste.html"
+  },
+  "TM": {
+   "name": "Turkmenistan",
+   "status": "in force",
+   "law": "Law on Information about Private Life and its Protection",
+   "year": 2017,
+   "authority": "State bodies; no independent DPA",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/turkmenistan.html"
+  },
+  "TN": {
+   "name": "Tunisia",
+   "status": "in force",
+   "law": "Organic Law 2004-63 on Personal Data Protection",
+   "year": 2004,
+   "authority": "INPDP (at a standstill since its mandate expired in April 2024)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/tunisia.html"
+  },
+  "TO": {
+   "name": "Tonga",
+   "status": "adopted, not fully operating",
+   "law": "Privacy Act 2025 (Act 34 of 2025)",
+   "year": 2025,
+   "authority": "Privacy Commissioner (provided by the Act; appointment not yet announced)",
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://digitalprivacyregs.com/tonga.html"
+  },
+  "TR": {
+   "name": "Turkey",
+   "status": "in force",
+   "law": "Law No. 6698 on Protection of Personal Data (KVKK), amended 2024",
+   "year": 2016,
+   "authority": "KVKK (Personal Data Protection Authority)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/turkey.html"
+  },
+  "TT": {
+   "name": "Trinidad and Tobago",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection Act 2011 (partially proclaimed)",
+   "year": 2011,
+   "authority": "Office of the Information Commissioner (partially constituted)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/trinidad-and-tobago.html"
+  },
+  "TV": {
+   "name": "Tuvalu",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/tuvalu.html"
+  },
+  "TW": {
+   "name": "Taiwan",
+   "status": "in force",
+   "law": "Personal Data Protection Act (PDPA)",
+   "year": 2010,
+   "authority": "Personal Data Protection Commission (preparatory office; a November 2025 amendment makes it the sole authority from a date not yet set), with sectoral ministries in the meantime",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/taiwan.html"
+  },
+  "TZ": {
+   "name": "Tanzania",
+   "status": "in force",
+   "law": "Personal Data Protection Act 2022",
+   "year": 2022,
+   "authority": "Personal Data Protection Commission (PDPC)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/tanzania.html"
+  },
+  "UA": {
+   "name": "Ukraine",
+   "status": "in force",
+   "law": "Law No. 2297-VI on Personal Data Protection",
+   "year": 2010,
+   "authority": "Parliament Commissioner for Human Rights (Ombudsman)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/ukraine.html"
+  },
+  "UG": {
+   "name": "Uganda",
+   "status": "in force",
+   "law": "Data Protection and Privacy Act 2019",
+   "year": 2019,
+   "authority": "Personal Data Protection Office (PDPO)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/uganda.html"
+  },
+  "US": {
+   "name": "United States",
+   "status": "in force",
+   "law": "No federal comprehensive law; 24 state comprehensive laws (20 in effect) + sectoral statutes (COPPA, HIPAA, GLBA, FCRA, TCPA, CAN-SPAM)",
+   "year": 2020,
+   "authority": "FTC (Section 5) + state Attorneys General + California Privacy Protection Agency",
+   "eu_adequate": "partly",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/united-states.html"
+  },
+  "UY": {
+   "name": "Uruguay",
+   "status": "in force",
+   "law": "Law 18.331 on Personal Data Protection",
+   "year": 2008,
+   "authority": "URCDP",
+   "eu_adequate": "yes",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/uruguay.html"
+  },
+  "UZ": {
+   "name": "Uzbekistan",
+   "status": "in force",
+   "law": "Law on Personal Data (2019, amended 2021 and 2026)",
+   "year": 2019,
+   "authority": "State Personalization Center under the Cabinet of Ministers",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/uzbekistan.html"
+  },
+  "VA": {
+   "name": "Vatican City",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "VC": {
+   "name": "Saint Vincent and the Grenadines",
+   "status": "no general law found",
+   "law": "None in force; the Privacy Act 2003 was passed but never brought into force",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://digitalprivacyregs.com/saint-vincent-and-the-grenadines.html"
+  },
+  "VE": {
+   "name": "Venezuela",
+   "status": "no general law found",
+   "law": "None; constitutional habeas data and case law only",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/venezuela.html"
+  },
+  "VN": {
+   "name": "Vietnam",
+   "status": "in force",
+   "law": "Law on Personal Data Protection (Law 91/2025/QH15) + Decree 356/2025",
+   "year": 2025,
+   "authority": "Ministry of Public Security (A05)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/vietnam.html"
+  },
+  "VU": {
+   "name": "Vanuatu",
+   "status": "adopted, not fully operating",
+   "law": "Data Protection and Privacy Act No. 13 of 2024",
+   "year": 2024,
+   "authority": "Deputy Commissioner of Data Protection and Privacy under the Digital Safety Authority (not yet operational)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/vanuatu.html"
+  },
+  "WS": {
+   "name": "Samoa",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/samoa.html"
+  },
+  "XK": {
+   "name": "Kosovo",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world"
+  },
+  "YE": {
+   "name": "Yemen",
+   "status": "no general law found",
+   "law": "None",
+   "year": null,
+   "authority": "None",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/yemen.html"
+  },
+  "YT": {
+   "name": "Mayotte",
+   "status": "in force",
+   "law": null,
+   "year": null,
+   "authority": null,
+   "eu_adequate": "no",
+   "sources_agree": false,
+   "profile": "https://cnil.fr/en/data-protection-around-the-world",
+   "see": "FR"
+  },
+  "ZA": {
+   "name": "South Africa",
+   "status": "in force",
+   "law": "Protection of Personal Information Act (POPIA)",
+   "year": 2013,
+   "authority": "Information Regulator",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/south-africa.html"
+  },
+  "ZM": {
+   "name": "Zambia",
+   "status": "in force",
+   "law": "Data Protection Act 2021",
+   "year": 2021,
+   "authority": "Office of the Data Protection Commissioner",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/zambia.html"
+  },
+  "ZW": {
+   "name": "Zimbabwe",
+   "status": "in force",
+   "law": "Data Protection Act 2021 (Cyber and Data Protection Act)",
+   "year": 2021,
+   "authority": "POTRAZ (as Data Protection Authority)",
+   "eu_adequate": "no",
+   "sources_agree": true,
+   "profile": "https://digitalprivacyregs.com/zimbabwe.html"
+  }
+ }
+}
